@@ -1,0 +1,51 @@
+goal,bmi,dm,delivery,comorbidities,app_ranked,app_top,app_fallback
+diabetes,25-29,none,oral,sleep-apnea+fatty-liver+ckd,Ozempic|Mounjaro,Ozempic,True
+diabetes,under25,none,either,cardiovascular+sleep-apnea,Wegovy|Zepbound,Wegovy,True
+both,unsure,none,oral,none,Wegovy (pill)|Foundayo,Wegovy (pill),False
+diabetes,35plus,prediabetes,oral,none,Wegovy|Zepbound,Wegovy,True
+weight-loss,unsure,prediabetes,either,sleep-apnea,Zepbound|Wegovy|Wegovy (pill),Zepbound,False
+diabetes,30-34,prediabetes,injection,bp+cholesterol+fatty-liver,Wegovy|Zepbound,Wegovy,False
+weight-loss,under25,none,oral,cardiovascular+sleep-apnea+ckd,Wegovy|Zepbound,Wegovy,True
+weight-loss,under25,prediabetes,injection,ckd,Wegovy|Zepbound,Wegovy,True
+both,unsure,prediabetes,either,cardiovascular,Wegovy|Wegovy (pill)|Zepbound,Wegovy,False
+weight-loss,30-34,prediabetes,oral,sleep-apnea+ckd,Wegovy (pill)|Foundayo|Zepbound,Wegovy (pill),False
+diabetes,35plus,type2,oral,cholesterol+sleep-apnea,Ozempic (pill),Ozempic (pill),False
+both,35plus,prediabetes,oral,ckd,Wegovy (pill)|Foundayo,Wegovy (pill),False
+weight-loss,unsure,prediabetes,either,fatty-liver,Wegovy|Zepbound|Wegovy (pill),Wegovy,False
+weight-loss,unsure,prediabetes,injection,cardiovascular+cholesterol+fatty-liver,Wegovy|Zepbound,Wegovy,False
+weight-loss,unsure,prediabetes,either,cholesterol,Wegovy|Zepbound|Wegovy (pill),Wegovy,False
+diabetes,30-34,type2,oral,ckd,Ozempic (pill)|Ozempic,Ozempic (pill),False
+both,unsure,type2,either,cardiovascular,Ozempic|Mounjaro|Ozempic (pill),Ozempic,False
+both,under25,prediabetes,injection,cardiovascular+bp+sleep-apnea,Wegovy|Zepbound,Wegovy,True
+weight-loss,35plus,type2,oral,none,Wegovy (pill)|Foundayo|Ozempic (pill),Wegovy (pill),False
+both,unsure,prediabetes,oral,cardiovascular+sleep-apnea,Wegovy (pill)|Foundayo,Wegovy (pill),False
+weight-loss,25-29,none,oral,sleep-apnea,Wegovy (pill)|Foundayo,Wegovy (pill),False
+diabetes,unsure,prediabetes,oral,cholesterol,Wegovy|Zepbound,Wegovy,True
+weight-loss,25-29,prediabetes,either,bp+fatty-liver,Wegovy|Zepbound|Wegovy (pill),Wegovy,False
+diabetes,35plus,none,either,cardiovascular+sleep-apnea,Wegovy|Zepbound|Wegovy (pill),Wegovy,False
+diabetes,35plus,prediabetes,injection,fatty-liver+ckd,Wegovy|Zepbound,Wegovy,False
+both,30-34,prediabetes,either,none,Wegovy|Zepbound|Wegovy (pill),Wegovy,False
+diabetes,25-29,prediabetes,injection,none,Wegovy|Zepbound,Wegovy,True
+diabetes,35plus,prediabetes,injection,bp,Wegovy|Zepbound,Wegovy,True
+diabetes,30-34,type2,oral,none,Ozempic (pill),Ozempic (pill),False
+diabetes,30-34,prediabetes,either,cholesterol,Wegovy|Zepbound,Wegovy,True
+diabetes,30-34,none,oral,sleep-apnea+fatty-liver,Ozempic|Mounjaro,Ozempic,True
+weight-loss,25-29,type2,injection,sleep-apnea,Zepbound|Wegovy|Mounjaro,Zepbound,False
+diabetes,30-34,none,injection,cholesterol+sleep-apnea,Zepbound,Zepbound,False
+both,35plus,none,oral,bp+sleep-apnea+ckd,Wegovy (pill)|Foundayo|Zepbound,Wegovy (pill),False
+weight-loss,unsure,none,injection,fatty-liver+ckd,Wegovy|Zepbound,Wegovy,False
+weight-loss,25-29,type2,either,none,Mounjaro|Wegovy|Zepbound,Mounjaro,False
+both,25-29,none,oral,cardiovascular,Wegovy (pill)|Foundayo,Wegovy (pill),False
+diabetes,unsure,prediabetes,oral,cholesterol,Wegovy|Zepbound,Wegovy,True
+weight-loss,unsure,none,oral,bp,Wegovy (pill)|Foundayo,Wegovy (pill),False
+weight-loss,25-29,type2,injection,cholesterol,Wegovy|Zepbound|Mounjaro,Wegovy,False
+both,25-29,prediabetes,either,none,Wegovy|Zepbound,Wegovy,True
+weight-loss,35plus,none,either,fatty-liver,Wegovy|Zepbound|Wegovy (pill),Wegovy,False
+weight-loss,under25,none,either,fatty-liver,Wegovy|Zepbound,Wegovy,True
+diabetes,under25,none,oral,fatty-liver,Wegovy|Zepbound,Wegovy,True
+both,unsure,type2,injection,none,Mounjaro|Ozempic|Wegovy,Mounjaro,False
+diabetes,under25,prediabetes,oral,none,Wegovy|Zepbound,Wegovy,True
+weight-loss,25-29,none,oral,cardiovascular+sleep-apnea+fatty-liver,Wegovy (pill)|Foundayo|Wegovy,Wegovy (pill),False
+diabetes,unsure,prediabetes,oral,cardiovascular,Wegovy (pill),Wegovy (pill),False
+weight-loss,30-34,none,oral,bp,Wegovy (pill)|Foundayo,Wegovy (pill),False
+weight-loss,30-34,type2,injection,none,Wegovy|Zepbound|Mounjaro,Wegovy,False

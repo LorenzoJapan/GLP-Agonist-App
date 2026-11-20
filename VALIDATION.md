@@ -155,3 +155,139 @@ The 300-case per-drug stratified test lives outside the shipped repo, in `per_dr
 - `validation/compare.py` — merges and scores the comparison
 
 (The `validation/` scripts are provided for transparency and reproducibility; they are not part of the shipped app.)
+
+## Catalog update: November 2026 US label changes (not yet re-validated)
+
+On 2026-11-19 the catalog was updated to current US FDA labeling:
+
+- **Rybelsus → Ozempic (pill).** The FDA approved "Ozempic tablets" as the name for the 1.5/4/9 mg oral semaglutide formulation (US launch May 2026). The catalog entry id changed from `rybelsus` to `ozempic-oral`, the brand to "Ozempic (pill)", and dosing to 1.5 → 4 → (optional) 9 mg, with a note that it is not interchangeable mg-for-mg with the older 3/7/14 mg tablets. Indications (type 2 diabetes; MACE reduction in high-risk type 2 diabetes) and scoring are unchanged.
+- **Wegovy injection.** Added the accelerated approval for noncirrhotic MASH with F2–F3 fibrosis (ESSENCE, August 2025) to the description and the MASLD reason chip, and the Wegovy HD 7.2 mg option (March 2026) to dosing. Scoring is unchanged: Wegovy and Zepbound still receive the same MASLD bonus, even though only Wegovy's is an approval. The app collects MASLD, not MASH or fibrosis stage.
+- **Foundayo (orforglipron), new `foundayo` entry.** Approved April 2026 for chronic weight management only (the US label, revised 7/2026, does not include type 2 diabetes). Scored as an oral weight-loss-category option with no CV, sleep-apnea, kidney, or liver bonus.
+- The Wegovy (pill) reason chip "The only oral GLP-1 option approved for weight management" was removed because it is no longer true.
+
+Spot check: five profiles were driven through the real UI with Playwright, with no console errors. A profile that does not involve an oral weight-loss pick (type 2 diabetes + ASCVD + CKD, injection) ranks identically before and after. **Behavior change to expect in re-validation:** for oral weight-loss patients without ASCVD, Wegovy (pill) and Foundayo tie on points, and catalog order puts Wegovy (pill) first. No head-to-head trial exists, so the grader should treat Foundayo as an acceptable alternate. With ASCVD, Wegovy (pill) wins on its CV indication. `validation/independent_grader.py` needs the `rybelsus` → `ozempic-oral` rename and a Foundayo entry before the 100-case, 50-case and per-drug suites are re-run.
+
+## Round 7 (2026-11-20): rebuilt grader, current app, strict FDA-label scoring
+
+**Method.** The original `validation/` scripts were not available in this session, so the method above was rebuilt from scratch:
+- 100 uniform random profiles (same field distributions, 22% per comorbidity), a fresh 50-case sample, and a 350-case per-drug stratified set (50 per drug, now 7 drugs including Foundayo and the Ozempic pill).
+- A new independent grader (`validation/round7/independent_grader.py`), written from current US labels and the trial literature rather than from `scoreOption()`. It uses the same kind of priority cascade (ASCVD → OSA → CKD+T2D → MASLD → T2D → weight goal) and returns a primary set, an acceptable set, or "no on-label option".
+- The real app driven through its UI with Playwright (`validation/round7/run_suites.py`).
+- The uploaded round-6 app run on the identical 500 profiles as a baseline.
+
+The rebuilt grader is **not** the round 1–6 grader, so its numbers are not a continuation of the series above. It scores every case in two modes:
+- **Strict (FDA label):** diabetes-category drugs (Ozempic, Mounjaro, Ozempic pill) are on-label only with a type 2 diabetes diagnosis, and SURMOUNT-5 (tirzepatide superior to semaglutide head-to-head) makes Zepbound the primary weight-loss injection, with Wegovy acceptable.
+- **Compatibility:** reproduces the round 1–6 conventions. A stated diabetes goal makes diabetes drugs eligible without a diagnosis, and Wegovy and Zepbound are tied.
+
+Three grader rules were adjusted after the first run, each for a stated clinical reason and disclosed here:
+1. In the OSA branch, Mounjaro is acceptable for type 2 patients (same molecule as Zepbound).
+2. Compatibility mode applies the round 1–6 Wegovy/Zepbound tie.
+3. The tirzepatide A1c ranking (Yao, BMJ 2024) applies only to diagnosed type 2 diabetes.
+
+"Correct behavior" below counts exact + acceptable picks plus no-on-label cases where the app correctly showed its "no strong match" banner.
+
+| Suite | Strict exact | Strict evidence-consistent | Strict correct behavior | Compat exact | Compat correct behavior |
+|---|---|---|---|---|---|
+| 100-case | 46% | 60% | 65% | 71% | 86% |
+| 50-case fresh | 48% | 58% | 62% | 82% | 96% |
+
+Per-drug recall (strict, % ranked first / % evidence-consistent): Wegovy 80/80, Zepbound 32/94, Wegovy (pill) 92/92, Foundayo 100/100*, Ozempic 80/100, Mounjaro 100/100, Ozempic (pill) 100/100.
+*Foundayo's 100% means the app's pick for those patients (always the Wegovy pill) is co-primary. **The app never ranks Foundayo first in any of the 500 cases.**
+
+**This week's changes moved no recommendation.** Top picks are identical between the round-6 app and the current app in all 500 cases. The only ranking change is Foundayo appearing as an alternate in oral cases.
+
+### Findings, in priority order
+
+1. **Diabetes drugs are recommended without a type 2 diabetes diagnosis (biggest gap; label issue).** 26 of 29 strict "no on-label option" cases and all 6 strict mismatches in the 100-case suite are prediabetes, or a "diabetes management" goal with diabetes status "No", where the app ranks Ozempic, Mounjaro or the Ozempic pill first with a "Best match" badge. No GLP-1 is FDA-labeled for prediabetes. Cause: the `diabetesIndicated` gate accepts `goal === "diabetes" || goal === "both" || diabetesStatus === "prediabetes"`.
+2. **CKD and MASLD count as "weight-related comorbidities" for BMI 25–29.9.** The labels list hypertension, dyslipidemia, type 2 diabetes, OSA and CVD. This affected 3 of 100 cases, which got a confident Wegovy or Wegovy-pill pick at BMI 25–29.9 with CKD as the only comorbidity.
+3. **Ties are broken by catalog order.** Wegovy is listed before Zepbound, and the Wegovy pill before Foundayo, so tied scores resolve to the earlier entry. Zepbound is ranked first for only 32% of patients whose evidence-preferred drug it is (SURMOUNT-5), although it remains evidence-consistent in 94%. Foundayo is never ranked first.
+4. **Diagnosis versus stated goal when both are present.** For goal "both" + type 2 diabetes + ASCVD, the app ranks Wegovy first, while the grader prefers Ozempic (CV benefit established in T2D, diagnosis-first). Both are acceptable. This is a judgment call, not an error.
+5. **MASLD without a weight goal.** With a diabetes-only goal and prediabetes, MASLD alone can still surface Wegovy. Wegovy's liver approval is for biopsy- or noninvasively-confirmed MASH F2–F3, which the app does not collect.
+
+### What-if: fixes 1 and 2 applied to a scratch copy (not shipped)
+
+Changing `diabetesIndicated` to `diabetesStatus === "type2"`, and limiting the BMI 25–29.9 comorbidity proxy to the five labeled conditions:
+
+| Suite | Strict correct behavior: current → with fixes | Strict mismatches | Confident pick with no on-label option |
+|---|---|---|---|
+| 100-case | 65% → **99%** | 6 → 0 | 29 → 1 |
+| 50-case fresh | 62% → **96%** | 3 → 0 | 16 → 2 |
+
+Per-drug evidence-consistent becomes 100% for all seven drugs. Under compatibility (round 1–6) conventions these fixes lower the score (100-case correct behavior 86% → 82%). That is expected: those conventions treat a stated diabetes goal as sufficient, which the FDA labels do not.
+
+Files (kept separate from the round 1–6 scripts in `validation/`): `validation/round7/independent_grader.py`, `validation/round7/run_suites.py`, `validation/round7/regrade.py`, and `validation/round7/results/*.csv` (every case, with grader sets and the app's full ranking).
+
+## Round 7b (2026-11-20): fixes applied and re-validated
+
+All five round 7 findings were fixed in `scoreOption()` and the intake. The matching logic is otherwise unchanged.
+
+1. **Diabetes drugs require a type 2 diagnosis.** `diabetesIndicated` is now `diabetesStatus === "type2"`. A prediabetes patient, or a diabetes goal without a diagnosis, no longer gets a diabetes-only drug as "Best match".
+2. **BMI 25–29.9 qualifies only with a labeled weight-related condition** (hypertension, dyslipidemia, type 2 diabetes, OSA, ASCVD). CKD and MASLD no longer qualify on their own. Zepbound's OSA route also now requires BMI ≥30 or "not yet calculated", matching its label.
+3. **Ties are broken on evidence, not list order.**
+   - Zepbound gets +1 for weight-loss goals (new `weightHeadToHeadWin` flag, SURMOUNT-5, with a reason chip and a sixth reference). It is scoped to patients without type 2 diabetes (the trial population) and without ASCVD, where SELECT outcomes evidence outranks a difference in weight loss.
+   - The MASLD bonus is +3 for an FDA approval (Wegovy, new `liverApproved` flag) and +1 for phase 2 evidence (Zepbound).
+   - Options with equal scores are labeled "Equivalent option" instead of "Close alternative". This applies, for example, to Foundayo and the Wegovy pill, which have no head-to-head trial.
+4. **Diagnosis first for goal "both".** Diabetes-category options get +1 when the goal is "both" and type 2 diabetes is confirmed.
+5. **MASLD alone no longer makes a weight-management drug indicated** without a weight goal. Wegovy's liver label is for confirmed MASH F2–F3, which the app does not collect.
+6. **Intake note.** The diabetes screen now shows a note when the goal includes diabetes but the answer is "No" or "Prediabetes", explaining that diabetes-indicated options need a type 2 diagnosis.
+
+One regression was caught and fixed before shipping. The first version of the SURMOUNT-5 bonus tipped ASCVD + OSA patients from Wegovy to Zepbound (Wegovy per-drug evidence-consistent fell to 90%). Excluding ASCVD patients from that bonus restored 100%.
+
+### Results (same rebuilt grader and the same 500 profiles as round 7)
+
+| | Round 7 (before fixes) | Round 7b (after fixes) |
+|---|---|---|
+| 100-case strict correct behavior | 65% | **100%** |
+| 100-case strict exact / evidence-consistent | 46% / 60% | 62% / 66% (the other 34% are no-on-label cases, all correctly flagged) |
+| 100-case mismatches | 6 | **0** |
+| 100-case confident pick with no on-label option | 29 | **0** |
+| 50-case strict correct behavior | 62% | **100%** |
+| Per-drug evidence-consistent (all 7 drugs) | 80–100% | **100%** |
+| Per-drug recall: Wegovy / Zepbound / Wegovy pill / Ozempic | 80 / 32 / 92 / 80% | **100 / 82 / 100 / 94%** |
+
+The remaining non-exact per-drug cases are all graded acceptable (on-label, evidence-supported), not wrong:
+- **Zepbound (9 cases), all with type 2 diabetes.** In 7, the goal is weight loss and the app ranks Wegovy (5) or Mounjaro (2) first. The rebuilt grader applies SURMOUNT-5 here too, but the trial excluded type 2 diabetes, so the app deliberately does not. In 2, the goal is diabetes management with OSA, and the app ranks Mounjaro (the same molecule, tirzepatide) first.
+- **Ozempic (3 cases):** goal "both" + type 2 diabetes + ASCVD + MASLD, where Wegovy's added MASH approval tips the score.
+
+Under the round 1–6 conventions (compatibility mode), scores fall (100-case evidence-consistent 81% → 66%). That is expected and intended: those conventions count diabetes drugs for prediabetes, which the FDA labels do not. Results for every case are in `validation/round7/results/fixed_*.csv`.
+
+## Round 7c (2026-11-20): MASLD and MASH split
+
+The app collected only "MASLD", but Wegovy's liver approval is for confirmed noncirrhotic MASH with F2–F3 fibrosis. Treating any MASLD as if it carried that approval caused the two residual issues from round 7b:
+- Goal "both" + type 2 diabetes + ASCVD + MASLD ranked Wegovy above Ozempic.
+- MASLD could weigh in for a patient without a weight indication.
+
+**Changes**
+- **Intake.** A new comorbidity row, "MASH with F2–F3 fibrosis (confirmed by biopsy or noninvasive tests, no cirrhosis)", sits under "MASLD (steatotic liver disease)".
+- **Scoring.**
+  - Confirmed MASH F2–F3 earns Wegovy injection's approval bonus (+3, chip "Approved for MASH…").
+  - MASLD without confirmed MASH earns a +1 trial-evidence bonus for any `liverBenefit` option (chip "Trial evidence shows improvement in liver fat and fibrosis").
+  - Confirmed MASH F2–F3 makes Wegovy on-label on its own, regardless of BMI or weight goal, as the label has no such requirement. In that case the card shows only the MASH indication, with no weight-management claim.
+- **Diagnosis nudge.** The goal "both" + confirmed type 2 diabetes nudge is now +2 (was +1). Otherwise the MASLD trial bonus would leave Wegovy and Ozempic tied, broken by catalog order.
+- **Validation inputs.** The grader and generator were updated for the new input. MASH is drawn last at 10% prevalence, so all other fields of the round 7/7b profiles are unchanged. The MASLD-only grader branch was replaced by a MASH branch.
+
+**Results (strict FDA labeling)**
+
+| | Round 7b | Round 7c |
+|---|---|---|
+| 100-case correct behavior | 100% | **100%** (0 mismatches, 0 confident picks without an on-label option) |
+| 50-case correct behavior | 100% | **100%** |
+| Per-drug recall: Ozempic | 94% | **100%** |
+| Per-drug recall: Wegovy / Zepbound | 100 / 82% | 96 / 84% |
+| Per-drug evidence-consistent | 100% all drugs | 100% for six drugs; Zepbound 98% |
+
+**The one remaining per-drug mismatch is a grader limitation, not an app error.** The patient has type 2 diabetes, a diabetes goal, OSA, MASLD and CKD. The grader's single-priority cascade stops at OSA and expects Zepbound. The app ranks Ozempic, which is FDA-labeled for CKD in type 2 diabetes (FLOW). This is the same limitation documented for case #45 in round 2.
+
+The two non-exact Wegovy cases are type 2 patients with a diabetes goal and MASH, where the app ranks Mounjaro first and Wegovy third. Both are graded acceptable.
+
+### Round 7c follow-up: MASLD made non-scoring
+
+No GLP-1 is FDA-labeled for MASLD (steatosis without confirmed MASH). The only GLP-1 liver indication is Wegovy injection for noncirrhotic MASH with F2–F3 fibrosis, and the only other approved MASH drug, resmetirom, is not a GLP-1. MASLD therefore no longer affects scoring.
+- When MASLD is checked without the MASH row, the comorbidity screen shows a note: "MASLD alone doesn't change the ranking. Consider FIB‑4: confirmed MASH with F2–F3 fibrosis makes Wegovy on-label." The note hides once MASH is checked.
+- Confirmed MASH keeps its scoring: +3 approval for Wegovy injection, +1 trial evidence for other `liverBenefit` options.
+- The note was first placed on the results screen. There it pushed the heaviest profile 93px past the screen, so it was moved to the intake, where the clinician can act on it directly.
+
+Final run on the shipped file (same 500 profiles):
+- **Random suites:** 100% correct behavior in both the 100-case and 50-case suites (0 mismatches, 0 confident picks without an on-label option).
+- **Per-drug:** 100% evidence-consistent for six drugs; Zepbound 98% (the documented grader-cascade case).
+- **Top picks:** no top pick changed versus the scoring version of 7c. Once the +2 diagnosis nudge was in place, the MASLD trial bonus was never decisive.

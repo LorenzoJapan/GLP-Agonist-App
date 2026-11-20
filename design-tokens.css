@@ -1,0 +1,133 @@
+/* GLP-1 Match design tokens. Source of truth: the top of the <style> block in index.html. */
+/* =====================================================================
+   GLP-1 Match design tokens
+   Every color, type size, radius, elevation and motion value the app
+   uses is defined here. Light is the default; dark overrides follow.
+   Text size: --ts scales the whole type ramp (1 = Standard, 1.15 = Large).
+   ===================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Color: light */
+  --canvas: #F3F6F5;          /* app background (grouped) */
+  --surface: #FFFFFF;         /* grouped rows, sheets */
+  --surface-pressed: #E6ECEA; /* row highlight while pressed */
+  --fill-tint: #E1F0EA;       /* selected row, secondary button */
+  --fill-muted: #EBF0EE;      /* disabled button, segmented track */
+  --seg-thumb: #FFFFFF;       /* selected segment */
+  --primary: #2A6B5F;         /* muted teal: actions, selection */
+  --primary-pressed: #1F5A4F;
+  --on-primary: #FFFFFF;
+  --hero-bg: #2A6B5F;         /* Best match card */
+  --hero-fg: #FFFFFF;
+  --hero-fg-2: #E1F0EA;
+  --hero-chip: rgba(255,255,255,0.12);
+  --text: #1C2321;            /* deep charcoal */
+  --text-2: #4A5653;          /* secondary copy */
+  --text-3: #5B6864;          /* tertiary copy, captions */
+  --separator: #D6DEDB;       /* hairlines between rows */
+  --danger: #A3392B;          /* contraindications, no-match banner */
+  --danger-tint: #FBECE9;
+  --frame-bezel: #121615;
+  --backdrop: rgba(12, 20, 18, 0.42);
+
+  /* Type */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ts: 1;
+  --fs-large-title: calc(30px * var(--ts));
+  --fs-title: calc(22px * var(--ts));
+  --fs-headline: calc(17px * var(--ts));
+  --fs-body: calc(17px * var(--ts));
+  --fs-callout: calc(16px * var(--ts));
+  --fs-subhead: calc(15px * var(--ts));
+  --fs-footnote: calc(13px * var(--ts));
+  --fs-caption: calc(12px * var(--ts));
+  --fw-bold: 700;
+  --fw-semibold: 600;
+  --fw-medium: 500;
+  --fw-regular: 400;
+
+  /* Shape */
+  --r-hero: 22px;
+  --r-group: 14px;
+  --r-button: 14px;
+  --r-tile: 9px;
+  --r-sheet: 22px;
+  --r-full: 999px;
+
+  /* Elevation: only the answer and overlays are lifted */
+  --elev-hero: 0 1px 2px rgba(20, 60, 50, 0.10), 0 14px 28px -16px rgba(20, 70, 58, 0.55);
+  --elev-sheet: 0 -8px 32px rgba(12, 24, 20, 0.16);
+  --elev-thumb: 0 1px 3px rgba(12, 24, 20, 0.16);
+
+  /* Spacing (4-pt grid) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+  --tap: 44px;                /* HIG minimum touch target */
+
+  /* Motion */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;             /* press feedback */
+  --dur-2: 220ms;             /* selection, toggles */
+  --dur-3: 400ms;             /* screen push, sheets */
+}
+
+html[data-text="large"] { --ts: 1.15; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: #0E1412;
+    --surface: #18201E;
+    --surface-pressed: #243030;
+    --fill-tint: #1B3630;
+    --fill-muted: #222B29;
+    --seg-thumb: #3A4744;
+    --primary: #6CC7AF;
+    --primary-pressed: #8AD6C1;
+    --on-primary: #06201A;
+    --hero-bg: #1E4C43;
+    --hero-fg: #F0F7F4;
+    --hero-fg-2: #CBE6DD;
+    --hero-chip: rgba(255,255,255,0.10);
+    --text: #ECF2F0;
+    --text-2: #AFBCB8;
+    --text-3: #94A29E;
+    --separator: #2C3835;
+    --danger: #F2A397;
+    --danger-tint: #2E1C19;
+    --frame-bezel: #000000;
+    --backdrop: rgba(0, 0, 0, 0.55);
+    --elev-hero: 0 1px 2px rgba(0,0,0,0.4), 0 14px 28px -16px rgba(0,0,0,0.8);
+    --elev-sheet: 0 -8px 32px rgba(0,0,0,0.5);
+    --elev-thumb: 0 1px 3px rgba(0,0,0,0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0E1412;
+  --surface: #18201E;
+  --surface-pressed: #243030;
+  --fill-tint: #1B3630;
+  --fill-muted: #222B29;
+  --seg-thumb: #3A4744;
+  --primary: #6CC7AF;
+  --primary-pressed: #8AD6C1;
+  --on-primary: #06201A;
+  --hero-bg: #1E4C43;
+  --hero-fg: #F0F7F4;
+  --hero-fg-2: #CBE6DD;
+  --hero-chip: rgba(255,255,255,0.10);
+  --text: #ECF2F0;
+  --text-2: #AFBCB8;
+  --text-3: #94A29E;
+  --separator: #2C3835;
+  --danger: #F2A397;
+  --danger-tint: #2E1C19;
+  --frame-bezel: #000000;
+  --backdrop: rgba(0, 0, 0, 0.55);
+  --elev-hero: 0 1px 2px rgba(0,0,0,0.4), 0 14px 28px -16px rgba(0,0,0,0.8);
+  --elev-sheet: 0 -8px 32px rgba(0,0,0,0.5);
+  --elev-thumb: 0 1px 3px rgba(0,0,0,0.5);
+}

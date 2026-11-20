@@ -1,1236 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
 <title>GLP-1 Match</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 7h10M4.5 7L3 12a2.5 2.5 0 005 0L6.5 7M19.5 7L18 12a2.5 2.5 0 005 0L21.5 7M8 21h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6.5 7.1 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10.1 12 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-10-9.4C.6 7.6 2.4 4 6 4c2.1 0 3.6 1.1 6 3.5C14.4 5.1 15.9 4 18 4c3.6 0 5.4 3.6 4 7.1-2.5 4.8-10 9.4-10 9.4z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M20 4l-3 3M17.5 2.5l4 4M14 8l2 2M3 21l4.5-1.2L18 9.3 14.7 6 4.2 16.5 3 21zM10.5 4.5l9 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M4.5 19.5a5 5 0 010-7.07l7.93-7.93a5 5 0 117.07 7.07l-7.93 7.93a5 5 0 01-7.07 0zM9 6l9 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h13m4 0h-1M11 4v4M17 10v4M8 16v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-kidney" viewBox="0 0 24 24"><path d="M9 3c-3 0-5 2.5-5 6 0 5 3 9 3 12h2c0-2-2-4-2-8 0-3 2-4 4-4s3 1.5 3 4-1 3-1 6h2c1-4 3-6 3-10 0-3.5-2-6-5-6-1.2 0-2 .5-2.5 1.2C10.5 3.4 9.8 3 9 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 12 4 20 4c0 8-6 16-16 16zm0 0c2-4 5-7 9-9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-signal" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="0.75" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="0.75" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="0.75" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="0.75" fill="currentColor"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 18 13"><path d="M9 12.4a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM4.8 7.6a6 6 0 018.4 0M2 4.6a10 10 0 0114 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-battery" viewBox="0 0 25 12"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1"/><rect x="2.25" y="2.25" width="16" height="7.5" rx="1.3" fill="currentColor"/><rect x="22" y="4" width="2" height="4" rx="1" fill="currentColor"/></symbol>
-  </defs>
-</svg>
-
-<div class="page">
-  <p class="eyebrow">GLP&#8209;1 OPTIONS &middot; PROVIDER DECISION SUPPORT</p>
-
-  <div class="stage">
-    <div class="phone" role="application" aria-label="GLP-1 Match provider tool prototype">
-      <div class="phone-notch" aria-hidden="true"></div>
-
-      <div class="app">
-        <div class="status-bar" aria-hidden="true">
-          <span class="status-time">9:41</span>
-          <span class="status-icons">
-            <svg class="icon icon-status"><use href="#i-signal"/></svg>
-            <svg class="icon icon-status"><use href="#i-wifi"/></svg>
-            <svg class="icon icon-status icon-battery"><use href="#i-battery"/></svg>
-          </span>
-        </div>
-        <header class="app-nav">
-          <button type="button" class="nav-back" id="backBtn" aria-label="Go back">
-            <svg class="icon"><use href="#i-chevron-left"/></svg>
-          </button>
-          <div class="nav-progress" id="navProgress" role="progressbar" aria-label="Intake progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-            <div class="nav-progress-track"><div class="nav-progress-fill" id="progressFill"></div></div>
-            <span class="nav-progress-label" id="progressLabel"></span>
-          </div>
-          <div class="nav-spacer" aria-hidden="true"></div>
-        </header>
-
-        <div class="screens" id="screens">
-
-          <section class="screen" data-screen="intro" aria-hidden="false">
-            <div class="screen-inner intro-inner">
-              <div class="intro-mark" aria-hidden="true">
-                <svg class="icon icon-xl"><use href="#i-leaf"/></svg>
-              </div>
-              <h1 class="h1">Match your patient<br/>to a GLP&#8209;1 option</h1>
-              <p class="sub">Enter five quick data points from the chart. We'll surface which GLP&#8209;1 options fit the clinical picture &mdash; and the trial evidence behind each one.</p>
-              <ul class="intro-points">
-                <li><svg class="icon icon-sm"><use href="#i-check"/></svg> Takes about 2 minutes</li>
-                <li><svg class="icon icon-sm"><use href="#i-check"/></svg> Grounded in current RCT and meta-analysis evidence</li>
-                <li><svg class="icon icon-sm"><use href="#i-check"/></svg> Decision support only &mdash; you make the call</li>
-              </ul>
-              <p class="intro-disclaimer">Not a medical device. Not FDA-cleared or reviewed. Intended for use by licensed clinicians as decision support only &mdash; full disclaimer on the results screen.</p>
-            </div>
-            <div class="cta-bar cta-bar-intro">
-              <button type="button" class="btn btn-primary" id="startBtn">Get started</button>
-              <p class="brand-credit">MDGadgetz LLC</p>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="goal" aria-hidden="true">
-            <div class="screen-inner">
-              <p class="step-eyebrow">Step 1 of 5</p>
-              <h1 class="h2">What's the primary treatment goal?</h1>
-              <p class="sub">This determines which approved indications apply.</p>
-              <div class="option-list" role="radiogroup" aria-label="Primary treatment goal" data-field="goal">
-                <button type="button" class="option-card" data-value="weight-loss" role="radio" aria-checked="false">
-                  <span class="option-icon"><svg class="icon"><use href="#i-scale"/></svg></span>
-                  <span class="option-text">
-                    <span class="option-title">Weight loss</span>
-                    <span class="option-desc">Chronic weight management is the primary goal</span>
-                  </span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card" data-value="diabetes" role="radio" aria-checked="false">
-                  <span class="option-icon"><svg class="icon"><use href="#i-droplet"/></svg></span>
-                  <span class="option-text">
-                    <span class="option-title">Type 2 diabetes management</span>
-                    <span class="option-desc">Glycemic (A1c) control is the primary goal</span>
-                  </span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card" data-value="both" role="radio" aria-checked="false">
-                  <span class="option-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
-                  <span class="option-text">
-                    <span class="option-title">Both weight loss and diabetes</span>
-                    <span class="option-desc">Plan should address both together</span>
-                  </span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-              </div>
-            </div>
-            <div class="cta-bar">
-              <button type="button" class="btn btn-primary" data-continue disabled>Continue</button>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="bmi" aria-hidden="true">
-            <div class="screen-inner">
-              <p class="step-eyebrow">Step 2 of 5</p>
-              <h1 class="h2">What's the patient's BMI range?</h1>
-              <p class="sub">GLP&#8209;1 options for weight management are typically indicated above certain BMI thresholds. Use the most recent chart value.</p>
-              <div class="option-list" role="radiogroup" aria-label="Patient BMI range" data-field="bmiRange">
-                <button type="button" class="option-card option-card-compact" data-value="under25" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">Under 25</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="25-29" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">25&ndash;29.9</span><span class="option-desc">Overweight range</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="30-34" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">30&ndash;34.9</span><span class="option-desc">Obesity class I</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="35plus" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">35 and above</span><span class="option-desc">Obesity class II or higher</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="unsure" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">Not yet calculated</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-              </div>
-            </div>
-            <div class="cta-bar">
-              <button type="button" class="btn btn-primary" data-continue disabled>Continue</button>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="diabetes" aria-hidden="true">
-            <div class="screen-inner">
-              <p class="step-eyebrow">Step 3 of 5</p>
-              <h1 class="h2">Does the patient have type 2 diabetes?</h1>
-              <p class="sub">Some GLP&#8209;1 options are approved specifically for glycemic management.</p>
-              <div class="option-list" role="radiogroup" aria-label="Patient type 2 diabetes status" data-field="diabetesStatus">
-                <button type="button" class="option-card option-card-compact" data-value="none" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">No</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="prediabetes" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">Prediabetes</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="type2" role="radio" aria-checked="false">
-                  <span class="option-text"><span class="option-title">Yes, type 2 diabetes</span></span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-              </div>
-            </div>
-            <div class="cta-bar">
-              <button type="button" class="btn btn-primary" data-continue disabled>Continue</button>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="delivery" aria-hidden="true">
-            <div class="screen-inner">
-              <p class="step-eyebrow">Step 4 of 5</p>
-              <h1 class="h2">What's the patient's delivery preference?</h1>
-              <p class="sub">Most GLP&#8209;1 options are a once&#8209;weekly injection; two are once&#8209;daily pills.</p>
-              <div class="option-list" role="radiogroup" aria-label="Patient delivery preference" data-field="delivery">
-                <button type="button" class="option-card" data-value="injection" role="radio" aria-checked="false">
-                  <span class="option-icon"><svg class="icon"><use href="#i-syringe"/></svg></span>
-                  <span class="option-text">
-                    <span class="option-title">Weekly injection</span>
-                    <span class="option-desc">Self-administered, once a week</span>
-                  </span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card" data-value="oral" role="radio" aria-checked="false">
-                  <span class="option-icon"><svg class="icon"><use href="#i-pill"/></svg></span>
-                  <span class="option-text">
-                    <span class="option-title">Daily oral pill</span>
-                    <span class="option-desc">No needles &mdash; taken by mouth each morning</span>
-                  </span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card" data-value="either" role="radio" aria-checked="false">
-                  <span class="option-icon"><svg class="icon"><use href="#i-sliders"/></svg></span>
-                  <span class="option-text">
-                    <span class="option-title">No preference</span>
-                    <span class="option-desc">Show the best clinical fit either way</span>
-                  </span>
-                  <span class="option-indicator" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-              </div>
-            </div>
-            <div class="cta-bar">
-              <button type="button" class="btn btn-primary" data-continue disabled>Continue</button>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="comorbidities" aria-hidden="true">
-            <div class="screen-inner">
-              <p class="step-eyebrow">Step 5 of 5</p>
-              <h1 class="h2">Any of the following in the chart?</h1>
-              <p class="sub">Select all that apply. Some options carry added, evidence-based benefits worth factoring in.</p>
-              <div class="option-list" role="group" aria-label="Patient health history" data-field="comorbidities" data-multi="true">
-                <button type="button" class="option-card option-card-compact" data-value="cardiovascular" role="checkbox" aria-checked="false">
-                  <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-pulse"/></svg></span>
-                  <span class="option-text"><span class="option-title">ASCVD</span><span class="option-desc">Established atherosclerotic cardiovascular disease</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="bp" role="checkbox" aria-checked="false">
-                  <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-heart"/></svg></span>
-                  <span class="option-text"><span class="option-title">Hypertension</span><span class="option-desc">Elevated blood pressure, treated or untreated</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="cholesterol" role="checkbox" aria-checked="false">
-                  <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-droplet"/></svg></span>
-                  <span class="option-text"><span class="option-title">Hyperlipidemia</span><span class="option-desc">Elevated LDL cholesterol or triglycerides</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="sleep-apnea" role="checkbox" aria-checked="false">
-                  <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-moon"/></svg></span>
-                  <span class="option-text"><span class="option-title">Obstructive sleep apnea</span><span class="option-desc">Diagnosed or clinically suspected, with obesity</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="fatty-liver" role="checkbox" aria-checked="false">
-                  <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-shield"/></svg></span>
-                  <span class="option-text"><span class="option-title">MASLD</span><span class="option-desc">Metabolic dysfunction-associated steatotic liver disease</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact" data-value="ckd" role="checkbox" aria-checked="false">
-                  <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-kidney"/></svg></span>
-                  <span class="option-text"><span class="option-title">Chronic kidney disease</span><span class="option-desc">Reduced kidney function or known CKD diagnosis</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-                <button type="button" class="option-card option-card-compact option-card-none" data-value="none" role="checkbox" aria-checked="false">
-                  <span class="option-text"><span class="option-title">None of these</span></span>
-                  <span class="option-indicator option-indicator-check" aria-hidden="true"><svg class="icon icon-check"><use href="#i-check"/></svg></span>
-                </button>
-              </div>
-            </div>
-            <div class="cta-bar">
-              <button type="button" class="btn btn-primary" data-continue disabled>Review answers</button>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="review" aria-hidden="true">
-            <div class="screen-inner">
-              <p class="step-eyebrow">Review</p>
-              <h1 class="h2">Confirm before matching</h1>
-              <p class="sub">Tap any answer to change it.</p>
-              <div class="review-list" id="reviewList"></div>
-            </div>
-            <div class="cta-bar">
-              <button type="button" class="btn btn-primary" data-continue>See my options</button>
-            </div>
-          </section>
-
-          <section class="screen" data-screen="results" aria-hidden="true">
-            <div class="screen-inner results-inner">
-              <p class="step-eyebrow">Results</p>
-              <h1 class="h2">Options to consider for this patient</h1>
-              <p class="sub" id="resultsSummary">Based on the inputs, here's how these GLP&#8209;1 options line up clinically.</p>
-              <div class="result-fallback-banner" id="resultFallbackBanner" hidden>No option is a strong match for this exact combination. The choices below are the closest available, and the reasons shown reflect partial matches only &mdash; review carefully.</div>
-              <div class="result-list" id="resultList" aria-live="polite"></div>
-              <p class="disclaimer">Decision support only. This tool is not a medical device and has not been cleared or reviewed by the FDA. It summarizes published indications and trial evidence, and does not replace clinical judgment, a full review of the patient's chart, contraindication and drug-interaction screening, or shared decision-making with the patient. The prescribing clinician is solely responsible for all treatment decisions. Approved indications and evidence can change &mdash; always confirm current FDA labeling before prescribing.</p>
-              <details class="references">
-                <summary class="references-title">References<svg class="icon icon-sm references-chevron"><use href="#i-chevron-right"/></svg></summary>
-                <ol class="reference-list">
-                  <li>Moiz A, Filion KB, Toutounchi H, Tsoukas MA, Yu OHY, Peters TM, et al. Efficacy and safety of glucagon-like peptide-1 receptor agonists for weight loss among adults without diabetes: a systematic review of randomized controlled trials. Ann Intern Med. 2025;178(2):199&ndash;217. doi:<a href="https://doi.org/10.7326/ANNALS-24-01590" target="_blank" rel="noopener noreferrer">10.7326/ANNALS-24-01590</a></li>
-                  <li>Yao H, Zhang A, Li D, Wu Y, Wang CZ, Wan JY, et al. Comparative effectiveness of GLP-1 receptor agonists on glycaemic control, body weight, and lipid profile for type 2 diabetes: systematic review and network meta-analysis. BMJ. 2024;384:e076410. doi:<a href="https://doi.org/10.1136/bmj-2023-076410" target="_blank" rel="noopener noreferrer">10.1136/bmj-2023-076410</a></li>
-                  <li>Rosen CJ, Ingelfinger JR. GLP-1 receptor agonists. N Engl J Med. 2026;394(13):1313&ndash;24. doi:<a href="https://doi.org/10.1056/NEJMra2500106" target="_blank" rel="noopener noreferrer">10.1056/NEJMra2500106</a></li>
-                  <li>Wharton S, Lingvay I, Bogdanski P, Duque do Vale R, Jacob S, Karlsson T, et al; for the OASIS 4 Study Group. Oral semaglutide at a dose of 25 mg in adults with overweight or obesity. N Engl J Med. 2025;393(11):1077&ndash;87. doi:<a href="https://doi.org/10.1056/NEJMoa2500969" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2500969</a></li>
-                  <li>Nicholls SJ, Pavo I, Bhatt DL, Buse JB, Del Prato S, Kahn SE, et al; for the SURPASS-CVOT Investigators. Cardiovascular outcomes with tirzepatide versus dulaglutide in type 2 diabetes. N Engl J Med. 2025;393(24):2409&ndash;20. doi:<a href="https://doi.org/10.1056/NEJMoa2505928" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2505928</a></li>
-                </ol>
-              </details>
-            </div>
-            <div class="cta-bar cta-bar-split">
-              <button type="button" class="btn btn-primary" id="talkBtn">Discuss with patient</button>
-              <button type="button" class="btn btn-ghost" id="editBtn">Review &amp; edit answers</button>
-              <button type="button" class="btn btn-ghost" id="startOverBtn">Start over</button>
-              <p class="brand-credit">MDGadgetz LLC</p>
-            </div>
-          </section>
-
-        </div>
-      </div>
-      <div class="home-indicator" aria-hidden="true"></div>
-    </div>
-  </div>
-
-  <p class="page-caption">Sized for iPhone 13 Pro Max and newer &middot; fills the screen edge-to-edge on a real device</p>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-<div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden>
-  <div class="sheet-handle" aria-hidden="true"></div>
-  <button type="button" class="sheet-close" id="sheetClose" aria-label="Close">
-    <svg class="icon"><use href="#i-close"/></svg>
-  </button>
-  <div class="sheet-head">
-    <div class="sheet-name" id="sheetName"></div>
-    <div class="sheet-generic" id="sheetGeneric"></div>
-  </div>
-  <div class="sheet-body" id="sheetBody"></div>
-</div>
-
 <style>
+  /* =====================================================================
+     GLP-1 Match design tokens
+     Every color, type size, radius, elevation and motion value the app
+     uses is defined here. Light is the default; dark overrides follow.
+     Text size: --ts scales the whole type ramp (1 = Standard, 1.15 = Large).
+     ===================================================================== */
   :root {
     color-scheme: light;
-    --bg: #FAFAF9;
-    --page-bg: #F3F6F4;
-    --surface: #FFFFFF;
-    --surface-sunken: #F1F5F3;
-    --surface-selected: #E4F1EC;
-    --primary: #1F6F5C;
-    --primary-strong: #15574A;
+
+    /* Color: light */
+    --canvas: #F3F6F5;          /* app background (grouped) */
+    --surface: #FFFFFF;         /* grouped rows, sheets */
+    --surface-pressed: #E6ECEA; /* row highlight while pressed */
+    --fill-tint: #E1F0EA;       /* selected row, secondary button */
+    --fill-muted: #EBF0EE;      /* disabled button, segmented track */
+    --seg-thumb: #FFFFFF;       /* selected segment */
+    --primary: #2A6B5F;         /* muted teal: actions, selection */
+    --primary-pressed: #1F5A4F;
     --on-primary: #FFFFFF;
-    --accent-warm: #C1663A;
-    --accent-warm-text: #9C4B28;
-    --accent-warm-tint: #F7E7DE;
-    --text-primary: #1C2422;
-    --text-secondary: #52625E;
-    --text-tertiary: #5C6F6A;
-    --on-primary-text: #FFFFFF;
-    --border: #E2E8E5;
-    --border-strong: #CBD6D1;
-    --danger: #A23E2C;
-    --frame-bezel: #101314;
-    --frame-glass: rgba(255,255,255,0.5);
-    --shadow-1: 0 1px 2px rgba(20,28,26,0.06);
-    --shadow-2: 0 10px 30px rgba(20,28,26,0.10);
-    --shadow-phone: 0 30px 60px -20px rgba(16,22,20,0.35), 0 10px 20px -10px rgba(16,22,20,0.20);
+    --hero-bg: #2A6B5F;         /* Best match card */
+    --hero-fg: #FFFFFF;
+    --hero-fg-2: #E1F0EA;
+    --hero-chip: rgba(255,255,255,0.12);
+    --text: #1C2321;            /* deep charcoal */
+    --text-2: #4A5653;          /* secondary copy */
+    --text-3: #5B6864;          /* tertiary copy, captions */
+    --separator: #D6DEDB;       /* hairlines between rows */
+    --danger: #A3392B;          /* contraindications, no-match banner */
+    --danger-tint: #FBECE9;
+    --frame-bezel: #121615;
+    --backdrop: rgba(12, 20, 18, 0.42);
 
-    --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    /* Type */
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ts: 1;
+    --fs-large-title: calc(30px * var(--ts));
+    --fs-title: calc(22px * var(--ts));
+    --fs-headline: calc(17px * var(--ts));
+    --fs-body: calc(17px * var(--ts));
+    --fs-callout: calc(16px * var(--ts));
+    --fs-subhead: calc(15px * var(--ts));
+    --fs-footnote: calc(13px * var(--ts));
+    --fs-caption: calc(12px * var(--ts));
+    --fw-bold: 700;
+    --fw-semibold: 600;
+    --fw-medium: 500;
+    --fw-regular: 400;
 
-    --r-sm: 10px;
-    --r-md: 16px;
-    --r-lg: 22px;
+    /* Shape */
+    --r-hero: 22px;
+    --r-group: 14px;
+    --r-button: 14px;
+    --r-tile: 9px;
+    --r-sheet: 22px;
     --r-full: 999px;
 
-    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
+    /* Elevation: only the answer and overlays are lifted */
+    --elev-hero: 0 1px 2px rgba(20, 60, 50, 0.10), 0 14px 28px -16px rgba(20, 70, 58, 0.55);
+    --elev-sheet: 0 -8px 32px rgba(12, 24, 20, 0.16);
+    --elev-thumb: 0 1px 3px rgba(12, 24, 20, 0.16);
 
-    --dur-fast: 140ms;
-    --dur-base: 260ms;
-    --dur-slow: 420ms;
-    --ease: cubic-bezier(.4,0,.2,1);
-    --ease-out: cubic-bezier(.16,1,.3,1);
+    /* Spacing (4-pt grid) */
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+    --tap: 44px;                /* HIG minimum touch target */
+
+    /* Motion */
+    --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-1: 120ms;             /* press feedback */
+    --dur-2: 220ms;             /* selection, toggles */
+    --dur-3: 400ms;             /* screen push, sheets */
   }
+
+  html[data-text="large"] { --ts: 1.15; }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg: #0E1613;
-      --page-bg: #0A0F0D;
-      --surface: #17211E;
-      --surface-sunken: #121A18;
-      --surface-selected: #1C352C;
-      --primary: #54C7A7;
-      --primary-strong: #82DEC3;
-      --on-primary: #08130F;
-      --accent-warm: #E39468;
-      --accent-warm-text: #E39468;
-      --accent-warm-tint: #2E211A;
-      --text-primary: #EEF4F2;
-      --text-secondary: #A4B7B1;
-      --text-tertiary: #778883;
-      --on-primary-text: #08130F;
-      --border: #26332F;
-      --border-strong: #34443F;
-      --danger: #E89586;
+      --canvas: #0E1412;
+      --surface: #18201E;
+      --surface-pressed: #243030;
+      --fill-tint: #1B3630;
+      --fill-muted: #222B29;
+      --seg-thumb: #3A4744;
+      --primary: #6CC7AF;
+      --primary-pressed: #8AD6C1;
+      --on-primary: #06201A;
+      --hero-bg: #1E4C43;
+      --hero-fg: #F0F7F4;
+      --hero-fg-2: #CBE6DD;
+      --hero-chip: rgba(255,255,255,0.10);
+      --text: #ECF2F0;
+      --text-2: #AFBCB8;
+      --text-3: #94A29E;
+      --separator: #2C3835;
+      --danger: #F2A397;
+      --danger-tint: #2E1C19;
       --frame-bezel: #000000;
-      --frame-glass: rgba(255,255,255,0.06);
-      --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
-      --shadow-2: 0 10px 30px rgba(0,0,0,0.5);
-      --shadow-phone: 0 30px 60px -20px rgba(0,0,0,0.7), 0 10px 20px -10px rgba(0,0,0,0.5);
+      --backdrop: rgba(0, 0, 0, 0.55);
+      --elev-hero: 0 1px 2px rgba(0,0,0,0.4), 0 14px 28px -16px rgba(0,0,0,0.8);
+      --elev-sheet: 0 -8px 32px rgba(0,0,0,0.5);
+      --elev-thumb: 0 1px 3px rgba(0,0,0,0.5);
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #0E1613;
-    --page-bg: #0A0F0D;
-    --surface: #17211E;
-    --surface-sunken: #121A18;
-    --surface-selected: #1C352C;
-    --primary: #54C7A7;
-    --primary-strong: #82DEC3;
-    --on-primary: #08130F;
-    --accent-warm: #E39468;
-    --accent-warm-text: #E39468;
-    --accent-warm-tint: #2E211A;
-    --text-primary: #EEF4F2;
-    --text-secondary: #A4B7B1;
-    --text-tertiary: #778883;
-    --on-primary-text: #08130F;
-    --border: #26332F;
-    --border-strong: #34443F;
-    --danger: #E89586;
+    --canvas: #0E1412;
+    --surface: #18201E;
+    --surface-pressed: #243030;
+    --fill-tint: #1B3630;
+    --fill-muted: #222B29;
+    --seg-thumb: #3A4744;
+    --primary: #6CC7AF;
+    --primary-pressed: #8AD6C1;
+    --on-primary: #06201A;
+    --hero-bg: #1E4C43;
+    --hero-fg: #F0F7F4;
+    --hero-fg-2: #CBE6DD;
+    --hero-chip: rgba(255,255,255,0.10);
+    --text: #ECF2F0;
+    --text-2: #AFBCB8;
+    --text-3: #94A29E;
+    --separator: #2C3835;
+    --danger: #F2A397;
+    --danger-tint: #2E1C19;
     --frame-bezel: #000000;
-    --frame-glass: rgba(255,255,255,0.06);
-    --shadow-1: 0 1px 2px rgba(0,0,0,0.4);
-    --shadow-2: 0 10px 30px rgba(0,0,0,0.5);
-    --shadow-phone: 0 30px 60px -20px rgba(0,0,0,0.7), 0 10px 20px -10px rgba(0,0,0,0.5);
+    --backdrop: rgba(0, 0, 0, 0.55);
+    --elev-hero: 0 1px 2px rgba(0,0,0,0.4), 0 14px 28px -16px rgba(0,0,0,0.8);
+    --elev-sheet: 0 -8px 32px rgba(0,0,0,0.5);
+    --elev-thumb: 0 1px 3px rgba(0,0,0,0.5);
   }
 
+  /* ---------- Base ---------- */
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: var(--page-bg);
-    color: var(--text-primary);
-    font-family: var(--font-ui);
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
+  button { font-family: inherit; color: inherit; }
+  .icon { width: 22px; height: 22px; flex-shrink: 0; }
 
+  /* ---------- Preview page + device frame (wide viewports only) ---------- */
   .page {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: var(--sp-5);
-    padding: clamp(20px, 4vh, 48px) 16px;
-    width: 100%;
+    gap: var(--sp-4);
+    padding: clamp(20px, 3vh, 40px) 16px;
   }
-
-  .eyebrow {
+  .page-note {
     margin: 0;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.11em;
-    color: var(--text-tertiary);
+    font-size: 13px;
+    color: var(--text-3);
     text-align: center;
   }
-
-  .page-caption {
-    margin: 0;
-    font-size: 12.5px;
-    color: var(--text-tertiary);
-    text-align: center;
-    max-width: 340px;
-  }
-
-  .stage {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  /* ---------- Phone frame ----------
-     Sized to the iPhone 13 Pro Max / 14+ Pro Max class (428–430 × 926–932pt).
-     On an actual phone-width viewport (see full-bleed override below), this
-     decorative mockup is replaced by the real device's own chrome. */
   .phone {
     position: relative;
-    width: min(430px, 92vw);
-    height: min(932px, 86vh, 92vw * 932 / 430);
+    width: 430px;
+    height: 932px;
+    max-height: calc(100vh - 80px);
+    min-height: 720px;
     background: var(--frame-bezel);
-    border-radius: 56px;
-    padding: 14px;
-    box-shadow: var(--shadow-phone);
+    border-radius: 58px;
+    padding: 12px;
+    box-shadow: 0 30px 60px -24px rgba(12, 24, 20, 0.45);
   }
-
-  .phone::before {
-    content: "";
+  .phone-island {
     position: absolute;
-    inset: 0;
-    border-radius: 56px;
-    padding: 1px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.25), rgba(255,255,255,0));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .phone-notch {
-    position: absolute;
-    top: 14px;
+    top: 23px;
     left: 50%;
     transform: translateX(-50%);
-    width: 126px;
-    height: 37px;
-    background: var(--frame-bezel);
+    width: 122px;
+    height: 35px;
+    background: #000;
     border-radius: 20px;
-    z-index: 5;
+    z-index: 40;
   }
-
   .app {
     position: relative;
     width: 100%;
     height: 100%;
-    background: var(--bg);
-    border-radius: 44px;
+    background: var(--canvas);
+    border-radius: 46px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    isolation: isolate;
   }
-
   .status-bar {
+    height: 50px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 26px 4px;
-    color: var(--text-primary);
-    flex-shrink: 0;
+    padding: 6px 30px 0 34px;
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
   }
-  .status-time { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  .status-icons { display: flex; align-items: center; gap: 5px; }
-  .icon-status { width: 17px; height: 12px; color: var(--text-primary); }
-  .icon-battery { width: 25px; height: 12px; }
-
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+  .status-icons svg { width: 18px; height: 12px; }
+  .status-icons .batt { width: 26px; }
   .home-indicator {
     position: absolute;
-    bottom: 9px;
+    bottom: 8px;
     left: 50%;
     transform: translateX(-50%);
-    width: 140px;
+    width: 136px;
     height: 5px;
     border-radius: var(--r-full);
-    background: var(--frame-bezel);
-    opacity: 0.9;
+    background: var(--text);
+    opacity: 0.85;
+    z-index: 60;
+    pointer-events: none;
   }
-  @media (prefers-color-scheme: dark) {
-    .home-indicator { background: #cfd6d3; opacity: 0.9; }
-  }
-  :root[data-theme="dark"] .home-indicator { background: #cfd6d3; opacity: 0.9; }
 
-  /* ---------- Nav / progress ---------- */
-  .app-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-2) var(--sp-4) var(--sp-3);
+  /* ---------- Navigation bar ---------- */
+  .navbar {
+    position: relative;
+    z-index: 5;
     flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: var(--tap);
+    padding: 0 var(--sp-2);
   }
   .nav-back {
-    width: 40px;
-    height: 40px;
-    min-width: 44px;
-    min-height: 44px;
-    display: flex;
+    justify-self: start;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 1px;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: 0 var(--sp-2) 0 2px;
     background: none;
     border: none;
-    color: var(--text-primary);
-    border-radius: var(--r-full);
+    border-radius: var(--r-button);
+    color: var(--primary);
+    font-size: var(--fs-body);
     cursor: pointer;
-    transition: background var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    transition: opacity var(--dur-1) ease;
   }
-  .nav-back:hover { background: var(--surface-sunken); }
-  .nav-back:active { transform: scale(0.92); }
-  .nav-back[hidden] { visibility: hidden; }
-  .nav-back .icon { width: 22px; height: 22px; }
-
-  .nav-progress { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .nav-progress-track {
-    height: 5px;
+  .nav-back .icon { width: 24px; height: 24px; }
+  .nav-back:active { opacity: 0.5; }
+  .nav-back[hidden] { display: inline-flex; visibility: hidden; }
+  .nav-title {
+    font-size: var(--fs-headline);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+  }
+  .nav-icon {
+    justify-self: end;
+    width: var(--tap);
+    height: var(--tap);
+    display: grid;
+    place-items: center;
+    background: none;
+    border: none;
     border-radius: var(--r-full);
-    background: var(--surface-sunken);
+    color: var(--primary);
+    cursor: pointer;
+    transition: opacity var(--dur-1) ease, transform var(--dur-1) ease;
+  }
+  .nav-icon:active { opacity: 0.5; transform: scale(0.92); }
+
+  /* Step indicator: five segments, one per question */
+  .stepper {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 2px var(--sp-5) var(--sp-3);
+    transition: opacity var(--dur-2) ease;
+  }
+  .stepper.is-hidden { opacity: 0; }
+  .stepper-seg {
+    height: 4px;
+    border-radius: var(--r-full);
+    background: var(--fill-muted);
     overflow: hidden;
   }
-  .nav-progress-fill {
+  .stepper-seg::after {
+    content: "";
+    display: block;
     height: 100%;
-    width: 0%;
     background: var(--primary);
-    border-radius: var(--r-full);
-    transition: width var(--dur-slow) var(--ease-out);
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-3) var(--ease-ios);
   }
-  .nav-progress-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-tertiary);
-  }
-  .nav-spacer { width: 44px; flex-shrink: 0; }
+  .stepper-seg.is-done::after { transform: scaleX(1); }
 
-  /* ---------- Screens ---------- */
+  /* ---------- Screens: native push transition ---------- */
   .screens {
     position: relative;
     flex: 1;
     min-height: 0;
-    display: flex;
   }
   .screen {
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: column;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-    pointer-events: none;
+    background: var(--canvas);
     visibility: hidden;
+    transform: translateX(100%);
+    transition: transform var(--dur-3) var(--ease-ios), opacity var(--dur-3) var(--ease-ios), visibility 0s linear var(--dur-3);
   }
+  .screen[data-pos="before"] { transform: translateX(-28%); opacity: 0.4; }
   .screen.active {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
     visibility: visible;
+    transform: none;
+    opacity: 1;
+    z-index: 1;
+    transition: transform var(--dur-3) var(--ease-ios), opacity var(--dur-3) var(--ease-ios), visibility 0s;
   }
   .screen-inner {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: var(--sp-2) var(--sp-5) var(--sp-5);
+    padding: var(--sp-1) var(--sp-5) var(--sp-4);
     -webkit-overflow-scrolling: touch;
   }
 
-  .step-eyebrow {
+  .title-large {
     margin: 0 0 var(--sp-2);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--primary);
-    text-transform: uppercase;
-  }
-  .h1 {
-    margin: 0 0 var(--sp-3);
-    font-size: 28px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: var(--fs-large-title);
+    line-height: 1.12;
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  .h2 {
-    margin: 0 0 var(--sp-2);
-    font-size: 23px;
-    line-height: 1.22;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
+  .title-large:focus { outline: none; }
   .sub {
     margin: 0 0 var(--sp-5);
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    max-width: 34ch;
+    font-size: var(--fs-subhead);
+    line-height: 1.45;
+    color: var(--text-2);
+    max-width: 36ch;
+  }
+  .group-header {
+    margin: var(--sp-4) var(--sp-4) 6px;
+    font-size: var(--fs-footnote);
+    font-weight: var(--fw-semibold);
+    color: var(--text-2);
   }
 
+  /* ---------- Intro ---------- */
   .intro-inner { display: flex; flex-direction: column; padding-top: var(--sp-6); }
   .intro-mark {
-    width: 56px;
-    height: 56px;
-    border-radius: var(--r-md);
-    background: var(--surface-selected);
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--fill-tint);
     color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     margin-bottom: var(--sp-5);
   }
-  .icon-xl { width: 28px; height: 28px; }
+  .intro-mark .icon { width: 30px; height: 30px; }
   .intro-points {
     list-style: none;
-    margin: var(--sp-2) 0 0;
+    margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
+    background: var(--surface);
+    border-radius: var(--r-group);
   }
   .intro-points li {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--sp-3);
-    font-size: 14.5px;
-    color: var(--text-secondary);
+    min-height: 52px;
+    padding: var(--sp-2) var(--sp-4);
+    font-size: var(--fs-callout);
+    line-height: 1.35;
   }
-  .intro-points .icon-sm {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    color: var(--primary);
-    background: var(--surface-selected);
-    border-radius: var(--r-full);
-    padding: 3px;
+  .intro-points li + li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 52px;
+    right: 0;
+    border-top: 0.5px solid var(--separator);
   }
+  .intro-points .icon { width: 22px; height: 22px; color: var(--primary); }
   .intro-disclaimer {
-    margin: var(--sp-5) 0 0;
-    font-size: 11.5px;
-    line-height: 1.5;
-    color: var(--text-tertiary);
-    border-top: 1px solid var(--border);
-    padding-top: var(--sp-4);
+    margin: var(--sp-4) var(--sp-1) 0;
+    font-size: var(--fs-footnote);
+    line-height: 1.45;
+    color: var(--text-3);
   }
-  .cta-bar-intro { flex-direction: column; align-items: stretch; gap: var(--sp-2); }
   .brand-credit {
     margin: 0;
     text-align: center;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-medium);
+    color: var(--text-3);
   }
 
-  /* ---------- Option cards ---------- */
+  /* ---------- Grouped option lists (single + multi select) ---------- */
   .option-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
+    background: var(--surface);
+    border-radius: var(--r-group);
+    overflow: hidden;
   }
   .option-card {
+    --sep-inset: 62px;
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--sp-3);
     width: 100%;
-    min-height: 44px;
-    padding: var(--sp-4);
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--r-md);
+    min-height: 56px;
+    padding: var(--sp-2) var(--sp-4);
+    background: transparent;
+    border: none;
     text-align: left;
     cursor: pointer;
-    font-family: inherit;
-    color: var(--text-primary);
-    box-shadow: var(--shadow-1);
-    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+    transition: background var(--dur-2) ease;
   }
-  .option-card:hover { border-color: var(--border-strong); }
-  .option-card:active { transform: scale(0.985); }
-  .option-card:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+  .option-card-compact { --sep-inset: var(--sp-4); min-height: 50px; }
+  .option-card-compact:has(.option-icon) { --sep-inset: 58px; }
+  .option-card + .option-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--sep-inset);
+    right: 0;
+    border-top: 0.5px solid var(--separator);
   }
-  .option-card[aria-checked="true"] {
-    border-color: var(--primary);
-    background: var(--surface-selected);
-  }
-  .option-card-compact { padding: var(--sp-3) var(--sp-4); }
-  .option-card-none { border-style: dashed; }
+  .option-card[aria-checked="true"] { background: var(--fill-tint); }
+  .option-card:active { background: var(--surface-pressed); transition-duration: 0s; }
+  .option-card:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; border-radius: var(--r-group); }
 
   .option-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: var(--r-sm);
-    background: var(--surface-sunken);
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: var(--r-tile);
+    background: var(--fill-tint);
     color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background var(--dur-fast) var(--ease);
+    display: grid;
+    place-items: center;
+    transition: background var(--dur-2) ease, color var(--dur-2) ease;
   }
-  .option-icon-sm { width: 34px; height: 34px; min-width: 34px; }
-  .option-icon .icon { width: 21px; height: 21px; }
-  .option-icon-sm .icon { width: 17px; height: 17px; }
-  .option-card[aria-checked="true"] .option-icon { background: var(--surface); }
+  .option-icon .icon { width: 20px; height: 20px; }
+  .option-icon-sm { width: 30px; height: 30px; }
+  .option-icon-sm .icon { width: 18px; height: 18px; }
+  .option-card[aria-checked="true"] .option-icon { background: var(--primary); color: var(--on-primary); }
 
-  .option-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .option-title { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; }
-  .option-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+  .option-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .option-title { font-size: var(--fs-callout); font-weight: var(--fw-semibold); line-height: 1.3; }
+  .option-desc { font-size: var(--fs-footnote); line-height: 1.35; color: var(--text-2); }
+  .option-card-none .option-title { font-weight: var(--fw-regular); color: var(--text-2); }
 
+  /* Native checkmark that draws itself in on selection */
   .option-indicator {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    border-radius: var(--r-full);
-    border: 1.5px solid var(--border-strong);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: transparent;
-    background: var(--surface);
-    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: var(--primary);
   }
-  .option-indicator-check { border-radius: var(--r-sm); }
-  .option-indicator .icon-check {
-    width: 14px;
-    height: 14px;
-    transform: scale(0);
-    transition: transform var(--dur-fast) var(--ease-out);
+  .option-indicator .icon {
+    width: 22px;
+    height: 22px;
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+    transition: stroke-dashoffset var(--dur-2) var(--ease-out);
   }
-  .option-card[aria-checked="true"] .option-indicator {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-  .option-card[aria-checked="true"] .option-indicator .icon-check { transform: scale(1); }
+  .option-card[aria-checked="true"] .option-indicator .icon { stroke-dashoffset: 0; }
 
-  /* ---------- Review screen ---------- */
-  .review-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+  .inline-note {
+    margin: var(--sp-3) 0 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-group);
+    background: var(--fill-muted);
+    color: var(--text-2);
+    font-size: var(--fs-footnote);
+    line-height: 1.45;
+    animation: settle var(--dur-2) var(--ease-out) both;
+  }
+  .inline-note[hidden] { display: none; }
+
+  /* ---------- Review ---------- */
+  .review-list { background: var(--surface); border-radius: var(--r-group); overflow: hidden; }
   .review-row {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--sp-3);
     width: 100%;
-    min-height: 44px;
-    padding: var(--sp-4);
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--r-md);
+    min-height: 60px;
+    padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+    background: transparent;
+    border: none;
     text-align: left;
     cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+    transition: background var(--dur-2) ease;
   }
-  .review-row:hover { border-color: var(--border-strong); }
-  .review-row:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .review-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .review-row-label {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
+  .review-row + .review-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--sp-4);
+    right: 0;
+    border-top: 0.5px solid var(--separator);
   }
-  .review-row-value { font-size: 15px; font-weight: 600; color: var(--text-primary); }
-  .review-row-edit {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 1px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary-strong);
-  }
-  .review-row-edit .icon { width: 16px; height: 16px; }
+  .review-row:active { background: var(--surface-pressed); transition-duration: 0s; }
+  .review-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; border-radius: var(--r-group); }
+  .review-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .review-row-label { font-size: var(--fs-footnote); color: var(--text-2); }
+  .review-row-value { font-size: var(--fs-callout); font-weight: var(--fw-semibold); line-height: 1.3; }
+  .review-row-edit { display: inline-flex; align-items: center; font-size: var(--fs-subhead); color: var(--text-3); }
+  .review-row-edit .icon { width: 18px; height: 18px; }
 
-  /* ---------- CTA bar ---------- */
+  /* ---------- Bottom action bar ---------- */
   .cta-bar {
     flex-shrink: 0;
-    padding: var(--sp-3) var(--sp-5) calc(var(--sp-4) + 4px);
-    background: linear-gradient(180deg, transparent, var(--bg) 30%);
     display: flex;
-    gap: var(--sp-3);
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-5) calc(var(--sp-6) + 6px);
+    background: var(--canvas);
+    border-top: 0.5px solid transparent;
   }
-  .cta-bar-split { flex-direction: column; align-items: stretch; }
-  .cta-bar-split .btn-ghost { flex: none; width: 100%; }
-  .cta-bar-split .btn-primary { flex: none; width: 100%; }
+  .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
 
   .btn {
     appearance: none;
     border: none;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    border-radius: var(--r-full);
     min-height: 50px;
-    padding: 0 var(--sp-6);
-    cursor: pointer;
+    padding: 0 var(--sp-5);
+    border-radius: var(--r-button);
+    font-size: var(--fs-headline);
+    font-weight: var(--fw-semibold);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--sp-2);
-    transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    cursor: pointer;
+    transition: transform var(--dur-1) ease, background var(--dur-2) ease, color var(--dur-2) ease;
   }
-  .btn:active { transform: scale(0.97); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .btn-primary {
-    flex: 1;
-    background: var(--primary);
-    color: var(--on-primary);
-    box-shadow: var(--shadow-1);
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-pressed); }
+  .btn-primary:disabled { background: var(--fill-muted); color: var(--text-3); cursor: not-allowed; }
+  .btn-secondary {
+    min-height: var(--tap);
+    background: var(--fill-tint);
+    color: var(--primary);
+    font-size: var(--fs-subhead);
   }
-  .btn-primary:hover:not(:disabled) { background: var(--primary-strong); }
-  .btn-primary:disabled {
-    background: var(--surface-sunken);
-    color: var(--text-tertiary);
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-  .btn-ghost {
-    background: transparent;
-    color: var(--text-secondary);
-    border: none;
-    min-height: 44px;
-  }
-  .btn-ghost:hover { background: var(--surface-sunken); }
+  .btn-secondary:active { background: var(--surface-pressed); }
 
   /* ---------- Results ---------- */
-  .results-inner { padding-top: var(--sp-2); }
+  .results-inner { padding-top: var(--sp-1); padding-bottom: 0; }
+  .results-inner .title-large { font-size: calc(26px * var(--ts)); margin-bottom: var(--sp-3); }
   .result-fallback-banner {
     display: flex;
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--danger);
-    background: var(--surface-sunken);
-    border-left: 3px solid var(--danger);
-    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    margin-bottom: var(--sp-3);
     padding: var(--sp-3) var(--sp-4);
-    margin-bottom: var(--sp-4);
+    border-radius: var(--r-group);
+    background: var(--danger-tint);
+    color: var(--danger);
+    font-size: var(--fs-footnote);
+    line-height: 1.45;
   }
-  .result-fallback-banner[hidden] {
-    display: none;
-  }
-  .result-list { display: flex; flex-direction: column; gap: var(--sp-4); margin-bottom: var(--sp-5); }
-  .result-card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: var(--sp-4) var(--sp-4) var(--sp-4);
-    box-shadow: var(--shadow-1);
-    opacity: 0;
-    transform: translateY(8px);
-    animation: rise var(--dur-slow) var(--ease-out) forwards;
-  }
-  .result-card:nth-child(1) { animation-delay: 40ms; }
-  .result-card:nth-child(2) { animation-delay: 120ms; }
-  .result-card:nth-child(3) { animation-delay: 200ms; }
-  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .result-fallback-banner[hidden] { display: none; }
 
+  .result-hero {
+    position: relative;
+    padding: var(--sp-4) var(--sp-4) var(--sp-1);
+    border-radius: var(--r-hero);
+    background: var(--hero-bg);
+    color: var(--hero-fg);
+    box-shadow: var(--elev-hero);
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-1); }
   .result-badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    color: var(--accent-warm-text);
-    background: var(--accent-warm-tint);
-    padding: 4px 10px 4px 8px;
-    border-radius: var(--r-full);
-    margin-bottom: var(--sp-3);
+    font-size: var(--fs-footnote);
+    font-weight: var(--fw-semibold);
+    color: var(--hero-fg);
   }
-  .result-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); }
-
-  .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
-  .result-name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-  .result-generic { font-size: 13px; color: var(--text-secondary); margin-top: 1px; }
+  .result-badge .icon { width: 16px; height: 16px; }
   .result-form {
-    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    background: var(--surface-sunken);
+    padding: 4px 10px 4px 8px;
     border-radius: var(--r-full);
-    padding: 5px 10px 5px 8px;
+    background: var(--hero-chip);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+    color: var(--hero-fg);
     white-space: nowrap;
   }
-  .result-form .icon { width: 14px; height: 14px; color: var(--primary); }
-
-  .result-strength {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-    margin-top: var(--sp-3);
+  .result-form .icon { width: 14px; height: 14px; }
+  .result-hero .result-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-title);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.01em;
   }
-  .result-strength-track {
-    flex: 1;
-    height: 5px;
-    border-radius: var(--r-full);
-    background: var(--surface-sunken);
-    overflow: hidden;
-  }
-  .result-strength-fill {
-    height: 100%;
-    border-radius: var(--r-full);
-    background: var(--border-strong);
-  }
-  .result-strength-label {
-    flex-shrink: 0;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-
-  .result-desc { font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); margin: var(--sp-3) 0; }
-
-  .result-reasons { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
-  .reason-chip {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--primary-strong);
-    background: var(--surface-selected);
-    border-radius: var(--r-full);
-    padding: 5px 11px;
+  .result-hero .result-generic { margin: 0 0 var(--sp-3); font-size: var(--fs-subhead); color: var(--hero-fg-2); }
+  .result-reasons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .result-hero .reason-chip {
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--hero-chip);
+    color: var(--hero-fg);
+    font-size: var(--fs-footnote);
     line-height: 1.3;
   }
-  :root:not([data-theme="light"]) .reason-chip,
-  :root[data-theme="dark"] .reason-chip { color: var(--primary); }
-
-  .result-learn {
-    background: none;
-    border: none;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--primary-strong);
-    padding: var(--sp-2) 0;
+  .result-hero .result-learn {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    cursor: pointer;
-    min-height: 44px;
-  }
-  .result-learn .icon { width: 16px; height: 16px; transition: transform var(--dur-fast) var(--ease-out); }
-  .result-learn:hover .icon { transform: translateX(2px); }
-
-  .disclaimer { font-size: 12px; line-height: 1.5; color: var(--text-tertiary); margin: 0 0 var(--sp-5); }
-
-  .references {
-    border-top: 1px solid var(--border);
-    padding-top: var(--sp-4);
-    margin-bottom: var(--sp-4);
-  }
-  .references-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-2);
-    margin: 0;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-    cursor: pointer;
-    list-style: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .references-title::-webkit-details-marker { display: none; }
-  .references-title:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-  .references-chevron {
-    width: 15px;
-    height: 15px;
-    color: var(--text-tertiary);
-    transform: rotate(0deg);
-    transition: transform var(--dur-fast) var(--ease-out);
-  }
-  .references[open] .references-chevron { transform: rotate(90deg); }
-  .reference-list {
-    margin: var(--sp-3) 0 0;
-    padding-left: 1.4em;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-  }
-  .reference-list li {
-    font-size: 11.5px;
-    line-height: 1.55;
-    color: var(--text-tertiary);
-    padding-left: 0.3em;
-  }
-  .reference-list a {
-    color: var(--primary-strong);
-    text-decoration: none;
-    word-break: break-word;
-  }
-  .reference-list a:hover,
-  .reference-list a:focus-visible {
-    text-decoration: underline;
-  }
-  .reference-list a:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
-  /* ---------- Toast ---------- */
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    transform: translate(-50%, 12px);
-    background: var(--text-primary);
-    color: var(--bg);
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 11px 18px;
-    border-radius: var(--r-full);
-    box-shadow: var(--shadow-2);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
-    z-index: 50;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* ---------- Drug detail sheet ---------- */
-  .sheet-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 16, 14, 0.45);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--dur-base) var(--ease-out);
-    z-index: 70;
-  }
-  .sheet-backdrop.show { opacity: 1; pointer-events: auto; }
-
-  .sheet {
-    position: fixed;
-    left: 50%;
-    bottom: 0;
-    transform: translate(-50%, 100%);
-    width: min(430px, 100vw);
-    max-height: 82vh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    background: var(--surface);
-    border-radius: 24px 24px 0 0;
-    box-shadow: var(--shadow-2);
-    padding: var(--sp-3) var(--sp-5) calc(var(--sp-7) + env(safe-area-inset-bottom));
-    transition: transform var(--dur-slow) var(--ease-out);
-    z-index: 71;
-  }
-  .sheet.show { transform: translate(-50%, 0); }
-  .sheet-handle {
-    width: 36px;
-    height: 4px;
-    border-radius: var(--r-full);
-    background: var(--border-strong);
-    margin: var(--sp-2) auto var(--sp-3);
-  }
-  .sheet-close {
-    position: absolute;
-    top: var(--sp-3);
-    right: var(--sp-3);
-    width: 32px;
-    height: 32px;
-    min-width: 44px;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: -6px -6px 0 0;
-    background: var(--surface-sunken);
+    min-height: var(--tap);
+    margin-top: var(--sp-1);
+    padding: 0;
+    background: none;
     border: none;
-    border-radius: var(--r-full);
-    color: var(--text-secondary);
+    color: var(--hero-fg);
+    font-size: var(--fs-subhead);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
   }
-  .sheet-close .icon { width: 16px; height: 16px; }
-  .sheet-close:hover { background: var(--border); }
-  .sheet-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .result-hero .result-learn .icon { width: 18px; height: 18px; transition: transform var(--dur-2) var(--ease-out); }
+  .result-hero .result-learn:hover .icon { transform: translateX(2px); }
+  .result-hero .result-learn:focus-visible { outline: 2px solid var(--hero-fg); outline-offset: 2px; border-radius: 6px; }
 
-  .sheet-head { padding-right: var(--sp-8); margin-bottom: var(--sp-5); }
-  .sheet-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-  .sheet-generic { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
-
-  .sheet-section { margin-bottom: var(--sp-5); }
-  .sheet-section:last-child { margin-bottom: 0; }
-  .sheet-section-title {
-    margin: 0 0 var(--sp-2);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
+  .alt-group { background: var(--surface); border-radius: var(--r-group); overflow: hidden; }
+  .result-alt { position: relative; }
+  .result-alt + .result-alt::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--sp-4);
+    right: 0;
+    border-top: 0.5px solid var(--separator);
   }
-  .sheet-section p {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--text-primary);
-  }
-  .sheet-section ul {
-    margin: 0;
-    padding-left: 1.2em;
+  .alt-row {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    align-items: center;
+    gap: var(--sp-2);
+    width: 100%;
+    min-height: var(--tap);
+    padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--dur-2) ease;
   }
-  .sheet-section ul li { font-size: 13.5px; line-height: 1.5; color: var(--text-primary); }
-  .sheet-section ul.sheet-section-notfor li { color: var(--danger); }
-  .sheet-note {
-    font-size: 11.5px;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border);
-    padding-top: var(--sp-3);
-    margin-top: var(--sp-5);
+  .alt-row:active { background: var(--surface-pressed); transition-duration: 0s; }
+  .alt-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; border-radius: var(--r-group); }
+  .alt-row > .icon { width: 18px; height: 18px; color: var(--text-3); }
+  .alt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .alt-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); }
+  .result-alt .result-name { font-size: var(--fs-headline); font-weight: var(--fw-semibold); }
+  .result-alt .result-generic { font-size: var(--fs-footnote); color: var(--text-2); }
+  .result-strength { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-2); white-space: nowrap; }
+  .meter { width: 36px; height: 4px; border-radius: var(--r-full); background: var(--fill-muted); overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+  .result-alt .result-reasons { flex-direction: column; flex-wrap: nowrap; gap: 2px; margin-top: 6px; }
+  .result-alt .reason-chip {
+    position: relative;
+    padding-left: 13px;
+    color: var(--text);
+    font-size: var(--fs-footnote);
+    line-height: 1.35;
+  }
+  .result-alt .reason-more { font-size: var(--fs-footnote); line-height: 1.35; color: var(--text-2); padding-left: 13px; }
+  .result-alt .reason-chip::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
   }
 
-  /* ---------- Full-bleed real-device mode ----------
-     Below phone-width viewports, drop the decorative mockup chrome (fake
-     bezel, status bar, Dynamic Island, home indicator) entirely — a real
-     iPhone already draws its own, and stacking a fake one on top wastes the
-     one thing a Pro Max screen has to offer: room. The app fills the actual
-     viewport edge-to-edge, with safe-area insets standing in for the notch
-     and home indicator clearance. */
+  .result-list { margin-bottom: var(--sp-1); }
+  .result-hero { animation: settle var(--dur-3) var(--ease-out) both; }
+  .alt-group .result-alt { animation: settle var(--dur-3) var(--ease-out) both; }
+  .alt-group .result-alt:nth-child(1) { animation-delay: 80ms; }
+  .alt-group .result-alt:nth-child(2) { animation-delay: 140ms; }
+  .alt-group .result-alt:nth-child(3) { animation-delay: 200ms; }
+  @keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .results-foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-1); margin: 0 var(--sp-1); font-size: var(--fs-footnote); line-height: 1.45; color: var(--text-3); }
+  .link-btn {
+    min-height: var(--tap);
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: var(--fs-footnote);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+  }
+  .link-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- Sheets (detail, display settings, disclaimer) ---------- */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: var(--backdrop);
+    opacity: 0;
+    transition: opacity var(--dur-3) var(--ease-ios);
+  }
+  .sheet-backdrop.show { opacity: 1; }
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 31;
+    max-height: 86%;
+    overflow-y: auto;
+    padding: var(--sp-2) var(--sp-5) calc(var(--sp-8) + 4px);
+    background: var(--surface);
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+    box-shadow: var(--elev-sheet);
+    transform: translateY(100%);
+    transition: transform var(--dur-3) var(--ease-ios);
+  }
+  .sheet.show { transform: none; }
+  .sheet-grabber { width: 36px; height: 5px; margin: 0 auto var(--sp-3); border-radius: var(--r-full); background: var(--separator); }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+  .sheet-name { margin: 0; font-family: var(--font-display); font-size: var(--fs-title); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
+  .sheet-generic { margin: 2px 0 0; font-size: var(--fs-subhead); color: var(--text-2); }
+  .sheet-close {
+    flex-shrink: 0;
+    width: var(--tap);
+    height: var(--tap);
+    margin: -6px -10px 0 0;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .sheet-close span {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-full);
+    background: var(--fill-muted);
+    color: var(--text-2);
+    transition: transform var(--dur-1) ease;
+  }
+  .sheet-close:active span { transform: scale(0.9); }
+  .sheet-close .icon { width: 14px; height: 14px; }
+  .sheet-close:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: var(--r-full); }
+  .sheet-section { margin-bottom: var(--sp-5); }
+  .sheet-section-title { margin: 0 0 var(--sp-1); font-size: var(--fs-footnote); font-weight: var(--fw-semibold); color: var(--text-2); }
+  .sheet-section p, .sheet-section li { margin: 0; font-size: var(--fs-subhead); line-height: 1.5; }
+  .sheet-section ul, .sheet-section ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+  .sheet-section .notfor li { color: var(--danger); }
+  .sheet-note { margin: var(--sp-4) 0 0; padding-top: var(--sp-3); border-top: 0.5px solid var(--separator); font-size: var(--fs-footnote); line-height: 1.45; color: var(--text-2); }
+  .reference-list li { font-size: var(--fs-footnote); line-height: 1.5; color: var(--text-2); }
+  .reference-list a { color: var(--primary); text-decoration: none; word-break: break-word; }
+  .reference-list a:hover, .reference-list a:focus-visible { text-decoration: underline; }
+
+  /* Segmented control (iOS) */
+  .setting { margin-bottom: var(--sp-5); }
+  .setting-label { margin: 0 0 var(--sp-2); font-size: var(--fs-footnote); font-weight: var(--fw-semibold); color: var(--text-2); }
+  .segmented {
+    --count: 2;
+    --idx: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--count), 1fr);
+    padding: 0;
+    border-radius: 11px;
+    background: var(--fill-muted);
+  }
+  .seg-thumb {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc((100% - 4px) / var(--count));
+    border-radius: 9px;
+    background: var(--seg-thumb);
+    box-shadow: var(--elev-thumb);
+    transform: translateX(calc(100% * var(--idx)));
+    transition: transform var(--dur-2) var(--ease-ios);
+  }
+  .segmented button {
+    position: relative;
+    min-height: var(--tap);
+    background: none;
+    border: none;
+    border-radius: 9px;
+    font-size: var(--fs-subhead);
+    font-weight: var(--fw-medium);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: color var(--dur-2) ease;
+  }
+  .segmented button[aria-checked="true"] { color: var(--text); font-weight: var(--fw-semibold); }
+  .segmented button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .setting-preview { margin: var(--sp-1) 0 0; font-size: var(--fs-footnote); color: var(--text-3); }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: 150px;
+    z-index: 50;
+    padding: 10px 16px;
+    border-radius: var(--r-full);
+    background: var(--text);
+    color: var(--canvas);
+    font-size: var(--fs-subhead);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.98);
+    pointer-events: none;
+    transition: opacity var(--dur-2) ease, transform var(--dur-2) var(--ease-out);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+  /* ---------- Real device: drop the preview frame, go edge to edge ---------- */
   @media (max-width: 500px) {
-    .eyebrow, .page-caption { display: none; }
-    .page { padding: 0; min-height: 100vh; min-height: 100dvh; }
-    .stage { width: 100%; }
-    .phone {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      border-radius: 0;
-      padding: 0;
-      box-shadow: none;
-    }
-    .phone::before,
-    .phone-notch,
-    .status-bar,
-    .home-indicator {
-      display: none;
-    }
-    .app {
-      border-radius: 0;
-      padding-top: env(safe-area-inset-top);
-    }
-    .cta-bar {
-      padding-bottom: calc(var(--sp-4) + 4px + env(safe-area-inset-bottom));
-    }
-    .toast {
-      bottom: calc(28px + env(safe-area-inset-bottom));
-    }
+    .page { padding: 0; gap: 0; min-height: 100dvh; }
+    .page-note, .phone-island, .status-bar, .home-indicator { display: none; }
+    .phone { width: 100vw; height: 100dvh; max-height: none; min-height: 0; padding: 0; border-radius: 0; box-shadow: none; background: var(--canvas); }
+    .app { border-radius: 0; padding-top: env(safe-area-inset-top); }
+    .cta-bar { padding-bottom: calc(var(--sp-3) + env(safe-area-inset-bottom)); }
+    .sheet { padding-bottom: calc(var(--sp-6) + env(safe-area-inset-bottom)); }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .screen, .screen[data-pos="before"] { transform: none; }
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
       transition-duration: 0.001ms !important;
-      scroll-behavior: auto !important;
     }
   }
 </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-checkmark-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.3l2.8 2.8L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 7h10M4.5 7L3 12a2.5 2.5 0 005 0L6.5 7M19.5 7L18 12a2.5 2.5 0 005 0L21.5 7M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6.5 7.1 6.5 11.5a6.5 6.5 0 01-13 0C5.5 10.1 12 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-10-9.4C.6 7.6 2.4 4 6 4c2.1 0 3.6 1.1 6 3.5C14.4 5.1 15.9 4 18 4c3.6 0 5.4 3.6 4 7.1-2.5 4.8-10 9.4-10 9.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M20 4l-3 3M17.5 2.5l4 4M14 8l2 2M3 21l4.5-1.2L18 9.3 14.7 6 4.2 16.5 3 21zM10.5 4.5l9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M4.5 19.5a5 5 0 010-7.07l7.93-7.93a5 5 0 117.07 7.07l-7.93 7.93a5 5 0 01-7.07 0zM8.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h13m4 0h-1M15 4v4M9 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-kidney" viewBox="0 0 24 24"><path d="M9 3c-3 0-5 2.5-5 6 0 5 3 9 3 12h2c0-2-2-4-2-8 0-3 2-4 4-4s3 1.5 3 4-1 3-1 6h2c1-4 3-6 3-10 0-3.5-2-6-5-6-1.2 0-2 .5-2.5 1.2C10.5 3.4 9.8 3 9 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 12 4 20 4c0 8-6 16-16 16zm0 0c2-4 5-7 9-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-display" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5v-13zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="0.75" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="0.75" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="0.75" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="0.75" fill="currentColor"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 18 13"><path d="M9 12.4a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zM4.8 7.6a6 6 0 018.4 0M2 4.6a10 10 0 0114 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 25 12"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><rect x="2.25" y="2.25" width="17.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="22" y="4" width="2" height="4" rx="1" fill="currentColor" opacity="0.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="phone">
+    <div class="phone-island" aria-hidden="true"></div>
+    <div class="app" id="app">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <span class="status-icons">
+          <svg><use href="#i-signal"/></svg>
+          <svg><use href="#i-wifi"/></svg>
+          <svg class="batt"><use href="#i-battery"/></svg>
+        </span>
+      </div>
+
+      <header class="navbar" id="navbar">
+        <button type="button" class="nav-back" id="backBtn" aria-label="Back">
+          <svg class="icon"><use href="#i-chevron-left"/></svg><span aria-hidden="true">Back</span>
+        </button>
+        <div class="nav-title" id="navTitle"></div>
+        <button type="button" class="nav-icon" id="displayBtn" aria-label="Display settings" aria-haspopup="dialog">
+          <svg class="icon"><use href="#i-display"/></svg>
+        </button>
+      </header>
+      <div class="stepper is-hidden" id="navProgress" role="progressbar" aria-label="Intake progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <span class="stepper-seg"></span><span class="stepper-seg"></span><span class="stepper-seg"></span><span class="stepper-seg"></span><span class="stepper-seg"></span>
+      </div>
+
+      <main class="screens" id="screens">
+
+        <section class="screen" data-screen="intro" aria-hidden="false" aria-labelledby="t-intro">
+          <div class="screen-inner intro-inner">
+            <div class="intro-mark" aria-hidden="true"><svg class="icon"><use href="#i-leaf"/></svg></div>
+            <h1 class="title-large" id="t-intro" tabindex="-1">Match your patient to a GLP&#8209;1 option</h1>
+            <p class="sub">Answer five questions from the chart. You'll see which GLP&#8209;1 options fit, and the trial evidence behind each one.</p>
+            <ul class="intro-points">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Takes about 2 minutes</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Based on current FDA labeling, RCTs and meta-analyses</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>Decision support only. You make the call.</li>
+            </ul>
+            <p class="intro-disclaimer">Not a medical device. Not FDA-cleared or reviewed. For use by licensed clinicians as decision support only. The full disclaimer is on the results screen.</p>
+          </div>
+          <div class="cta-bar">
+            <button type="button" class="btn btn-primary" id="startBtn">Get started</button>
+            <p class="brand-credit">MDGadgetz LLC</p>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="goal" aria-hidden="true" aria-labelledby="t-goal">
+          <div class="screen-inner">
+            <h1 class="title-large" id="t-goal" tabindex="-1">What's the primary treatment goal?</h1>
+            <p class="sub">This determines which approved indications apply.</p>
+            <div class="option-list" role="radiogroup" aria-labelledby="t-goal" data-field="goal">
+              <button type="button" class="option-card" data-value="weight-loss" role="radio" aria-checked="false">
+                <span class="option-icon"><svg class="icon"><use href="#i-scale"/></svg></span>
+                <span class="option-text"><span class="option-title">Weight loss</span><span class="option-desc">Chronic weight management is the primary goal</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card" data-value="diabetes" role="radio" aria-checked="false">
+                <span class="option-icon"><svg class="icon"><use href="#i-droplet"/></svg></span>
+                <span class="option-text"><span class="option-title">Type 2 diabetes management</span><span class="option-desc">Glycemic (A1c) control is the primary goal</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card" data-value="both" role="radio" aria-checked="false">
+                <span class="option-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
+                <span class="option-text"><span class="option-title">Both weight loss and diabetes</span><span class="option-desc">Plan should address both together</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="cta-bar"><button type="button" class="btn btn-primary" data-continue disabled>Continue</button></div>
+        </section>
+
+        <section class="screen" data-screen="bmi" aria-hidden="true" aria-labelledby="t-bmi">
+          <div class="screen-inner">
+            <h1 class="title-large" id="t-bmi" tabindex="-1">What's the patient's BMI?</h1>
+            <p class="sub">Weight-management indications depend on BMI. Use the most recent chart value.</p>
+            <div class="option-list" role="radiogroup" aria-labelledby="t-bmi" data-field="bmiRange">
+              <button type="button" class="option-card option-card-compact" data-value="under25" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">Under 25</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="25-29" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">25&ndash;29.9</span><span class="option-desc">Overweight</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="30-34" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">30&ndash;34.9</span><span class="option-desc">Obesity class I</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="35plus" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">35 and above</span><span class="option-desc">Obesity class II or higher</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="unsure" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">Not yet calculated</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="cta-bar"><button type="button" class="btn btn-primary" data-continue disabled>Continue</button></div>
+        </section>
+
+        <section class="screen" data-screen="diabetes" aria-hidden="true" aria-labelledby="t-dm">
+          <div class="screen-inner">
+            <h1 class="title-large" id="t-dm" tabindex="-1">Does the patient have type 2 diabetes?</h1>
+            <p class="sub">Some GLP&#8209;1 options are approved specifically for glycemic management.</p>
+            <div class="option-list" role="radiogroup" aria-labelledby="t-dm" data-field="diabetesStatus">
+              <button type="button" class="option-card option-card-compact" data-value="none" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">No</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="prediabetes" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">Prediabetes</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="type2" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">Yes, type 2 diabetes</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+            <p class="inline-note" id="dmNote" role="status" hidden>GLP&#8209;1 options for diabetes are approved for type 2 diabetes only, not prediabetes. With this answer, results will cover weight-management, heart-risk and MASH indications only.</p>
+          </div>
+          <div class="cta-bar"><button type="button" class="btn btn-primary" data-continue disabled>Continue</button></div>
+        </section>
+
+        <section class="screen" data-screen="delivery" aria-hidden="true" aria-labelledby="t-del">
+          <div class="screen-inner">
+            <h1 class="title-large" id="t-del" tabindex="-1">How would the patient prefer to take it?</h1>
+            <p class="sub">Most GLP&#8209;1 options are a once&#8209;weekly injection; three are once&#8209;daily pills.</p>
+            <div class="option-list" role="radiogroup" aria-labelledby="t-del" data-field="delivery">
+              <button type="button" class="option-card" data-value="injection" role="radio" aria-checked="false">
+                <span class="option-icon"><svg class="icon"><use href="#i-syringe"/></svg></span>
+                <span class="option-text"><span class="option-title">Weekly injection</span><span class="option-desc">Self-administered, once a week</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card" data-value="oral" role="radio" aria-checked="false">
+                <span class="option-icon"><svg class="icon"><use href="#i-pill"/></svg></span>
+                <span class="option-text"><span class="option-title">Daily pill</span><span class="option-desc">No needles, taken by mouth once a day</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card" data-value="either" role="radio" aria-checked="false">
+                <span class="option-icon"><svg class="icon"><use href="#i-sliders"/></svg></span>
+                <span class="option-text"><span class="option-title">No preference</span><span class="option-desc">Show the best clinical fit either way</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="cta-bar"><button type="button" class="btn btn-primary" data-continue disabled>Continue</button></div>
+        </section>
+
+        <section class="screen" data-screen="comorbidities" aria-hidden="true" aria-labelledby="t-co">
+          <div class="screen-inner">
+            <h1 class="title-large" id="t-co" tabindex="-1">Any of these in the chart?</h1>
+            <p class="sub">Select all that apply.</p>
+            <div class="option-list" role="group" aria-labelledby="t-co" data-field="comorbidities" data-multi="true">
+              <button type="button" class="option-card option-card-compact" data-value="cardiovascular" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-pulse"/></svg></span>
+                <span class="option-text"><span class="option-title">ASCVD</span><span class="option-desc">Established atherosclerotic disease</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="bp" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-heart"/></svg></span>
+                <span class="option-text"><span class="option-title">Hypertension</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="cholesterol" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-droplet"/></svg></span>
+                <span class="option-text"><span class="option-title">Hyperlipidemia</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="sleep-apnea" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-moon"/></svg></span>
+                <span class="option-text"><span class="option-title">Obstructive sleep apnea</span><span class="option-desc">Diagnosed or suspected, with obesity</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="fatty-liver" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-shield"/></svg></span>
+                <span class="option-text"><span class="option-title">MASLD</span><span class="option-desc">Fatty liver disease, fibrosis not staged</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="mash" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-shield"/></svg></span>
+                <span class="option-text"><span class="option-title">MASH with F2&ndash;F3 fibrosis</span><span class="option-desc">Biopsy or noninvasive tests, no cirrhosis</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="ckd" role="checkbox" aria-checked="false">
+                <span class="option-icon option-icon-sm"><svg class="icon"><use href="#i-kidney"/></svg></span>
+                <span class="option-text"><span class="option-title">Chronic kidney disease</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact option-card-none" data-value="none" role="checkbox" aria-checked="false">
+                <span class="option-text"><span class="option-title">None of these</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+            </div>
+            <p class="inline-note" id="masldNote" role="status" hidden>MASLD alone doesn't change the ranking. Consider FIB&#8209;4: confirmed MASH with F2&ndash;F3 fibrosis makes Wegovy on-label.</p>
+          </div>
+          <div class="cta-bar"><button type="button" class="btn btn-primary" data-continue disabled>Review answers</button></div>
+        </section>
+
+        <section class="screen" data-screen="review" aria-hidden="true" aria-labelledby="t-review">
+          <div class="screen-inner">
+            <h1 class="title-large" id="t-review" tabindex="-1">Confirm before matching</h1>
+            <p class="sub">Tap any answer to change it.</p>
+            <div class="review-list" id="reviewList"></div>
+          </div>
+          <div class="cta-bar"><button type="button" class="btn btn-primary" data-continue>See matching options</button></div>
+        </section>
+
+        <section class="screen" data-screen="results" aria-hidden="true" aria-labelledby="t-results">
+          <div class="screen-inner results-inner">
+            <h1 class="title-large" id="t-results" tabindex="-1">Options for this patient</h1>
+            <div class="result-fallback-banner" id="resultFallbackBanner" role="status" hidden>No option is a strong match for this combination. These are the closest available, based on partial matches only. Review carefully.</div>
+            <div class="result-list" id="resultList" aria-live="polite"></div>
+            <p class="results-foot">Decision support only. Not a medical device.<button type="button" class="link-btn" id="infoBtn" aria-haspopup="dialog">Disclaimer and references</button></p>
+          </div>
+          <div class="cta-bar">
+            <button type="button" class="btn btn-primary" id="talkBtn">Discuss with patient</button>
+            <div class="cta-row">
+              <button type="button" class="btn btn-secondary" id="editBtn">Edit answers</button>
+              <button type="button" class="btn btn-secondary" id="startOverBtn">Start over</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+      <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden>
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div><h2 class="sheet-name" id="sheetName"></h2><p class="sheet-generic" id="sheetGeneric"></p></div>
+          <button type="button" class="sheet-close" data-close aria-label="Close"><span><svg class="icon"><use href="#i-close"/></svg></span></button>
+        </div>
+        <div id="sheetBody"></div>
+      </div>
+
+      <div class="sheet" id="displaySheet" role="dialog" aria-modal="true" aria-labelledby="displayTitle" hidden>
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-name" id="displayTitle">Display</h2>
+          <button type="button" class="sheet-close" data-close aria-label="Close"><span><svg class="icon"><use href="#i-close"/></svg></span></button>
+        </div>
+        <div class="setting">
+          <p class="setting-label" id="lbl-theme">Appearance</p>
+          <div class="segmented" role="radiogroup" aria-labelledby="lbl-theme" data-pref="theme" style="--count:3">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" data-value="system" aria-checked="true">Automatic</button>
+            <button type="button" role="radio" data-value="light" aria-checked="false">Light</button>
+            <button type="button" role="radio" data-value="dark" aria-checked="false">Dark</button>
+          </div>
+          <p class="setting-preview">Automatic follows your device setting.</p>
+        </div>
+        <div class="setting">
+          <p class="setting-label" id="lbl-text">Text size</p>
+          <div class="segmented" role="radiogroup" aria-labelledby="lbl-text" data-pref="text" style="--count:2">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" data-value="standard" aria-checked="true">Standard</button>
+            <button type="button" role="radio" data-value="large" aria-checked="false">Large</button>
+          </div>
+        </div>
+        <p class="brand-credit">MDGadgetz LLC</p>
+      </div>
+
+      <div class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-name" id="infoTitle">Disclaimer and references</h2>
+          <button type="button" class="sheet-close" data-close aria-label="Close"><span><svg class="icon"><use href="#i-close"/></svg></span></button>
+        </div>
+        <div class="sheet-section">
+          <p class="disclaimer">Decision support only. This tool is not a medical device and has not been cleared or reviewed by the FDA. It summarizes published indications and trial evidence, and does not replace clinical judgment, a full review of the patient's chart, contraindication and drug-interaction screening, or shared decision-making with the patient. The prescribing clinician is solely responsible for all treatment decisions. Approved indications and evidence can change, so always confirm current FDA labeling before prescribing.</p>
+        </div>
+        <div class="sheet-section references">
+          <p class="sheet-section-title">References</p>
+          <ol class="reference-list">
+            <li>Moiz A, Filion KB, Toutounchi H, Tsoukas MA, Yu OHY, Peters TM, et al. Efficacy and safety of glucagon-like peptide-1 receptor agonists for weight loss among adults without diabetes: a systematic review of randomized controlled trials. Ann Intern Med. 2025;178(2):199&ndash;217. doi:<a href="https://doi.org/10.7326/ANNALS-24-01590" target="_blank" rel="noopener noreferrer">10.7326/ANNALS-24-01590</a></li>
+            <li>Yao H, Zhang A, Li D, Wu Y, Wang CZ, Wan JY, et al. Comparative effectiveness of GLP-1 receptor agonists on glycaemic control, body weight, and lipid profile for type 2 diabetes: systematic review and network meta-analysis. BMJ. 2024;384:e076410. doi:<a href="https://doi.org/10.1136/bmj-2023-076410" target="_blank" rel="noopener noreferrer">10.1136/bmj-2023-076410</a></li>
+            <li>Rosen CJ, Ingelfinger JR. GLP-1 receptor agonists. N Engl J Med. 2026;394(13):1313&ndash;24. doi:<a href="https://doi.org/10.1056/NEJMra2500106" target="_blank" rel="noopener noreferrer">10.1056/NEJMra2500106</a></li>
+            <li>Wharton S, Lingvay I, Bogdanski P, Duque do Vale R, Jacob S, Karlsson T, et al; for the OASIS 4 Study Group. Oral semaglutide at a dose of 25 mg in adults with overweight or obesity. N Engl J Med. 2025;393(11):1077&ndash;87. doi:<a href="https://doi.org/10.1056/NEJMoa2500969" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2500969</a></li>
+            <li>Nicholls SJ, Pavo I, Bhatt DL, Buse JB, Del Prato S, Kahn SE, et al; for the SURPASS-CVOT Investigators. Cardiovascular outcomes with tirzepatide versus dulaglutide in type 2 diabetes. N Engl J Med. 2025;393(24):2409&ndash;20. doi:<a href="https://doi.org/10.1056/NEJMoa2505928" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2505928</a></li>
+            <li>Aronne LJ, Horn DB, le Roux CW, Ho W, Falcon BL, Gomez Valderas E, et al; for the SURMOUNT-5 Trial Investigators. Tirzepatide as compared with semaglutide for the treatment of obesity. N Engl J Med. 2025;393(1). doi:<a href="https://doi.org/10.1056/NEJMoa2416394" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2416394</a></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="home-indicator" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="page-note">Preview at iPhone 13 Pro Max size. On a phone, the app fills the screen.</p>
+</div>
 
 <script>
 (function () {
   "use strict";
 
+  /* ---------------- Display preferences ---------------- */
+  var PREF_KEY = "glp1match.display";
+  var prefs = { theme: "system", text: "standard" };
+  try {
+    var saved = JSON.parse(window.localStorage.getItem(PREF_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (["system", "light", "dark"].indexOf(saved.theme) > -1) prefs.theme = saved.theme;
+      if (["standard", "large"].indexOf(saved.text) > -1) prefs.text = saved.text;
+    }
+  } catch (e) {}
+
+  function applyPrefs() {
+    var root = document.documentElement;
+    if (prefs.theme === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prefs.theme);
+    if (prefs.text === "large") root.setAttribute("data-text", "large"); else root.removeAttribute("data-text");
+    Array.prototype.forEach.call(document.querySelectorAll(".segmented"), function (seg) {
+      var key = seg.getAttribute("data-pref");
+      var btns = seg.querySelectorAll("button");
+      Array.prototype.forEach.call(btns, function (b, i) {
+        var on = b.getAttribute("data-value") === prefs[key];
+        b.setAttribute("aria-checked", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        if (on) seg.style.setProperty("--idx", String(i));
+      });
+    });
+    try { window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".segmented"), function (seg) {
+    var key = seg.getAttribute("data-pref");
+    var btns = Array.prototype.slice.call(seg.querySelectorAll("button"));
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      prefs[key] = b.getAttribute("data-value");
+      applyPrefs();
+    });
+    seg.addEventListener("keydown", function (e) {
+      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var idx = btns.findIndex(function (b) { return b.getAttribute("aria-checked") === "true"; });
+      var step = (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 1;
+      var next = btns[(idx + step + btns.length) % btns.length];
+      prefs[key] = next.getAttribute("data-value");
+      applyPrefs();
+      next.focus();
+    });
+  });
+  applyPrefs();
+
+  /* ---------------- Flow ---------------- */
   var order = ["intro", "goal", "bmi", "diabetes", "delivery", "comorbidities", "review", "results"];
   var questionSteps = ["goal", "bmi", "diabetes", "delivery", "comorbidities"];
   var current = "intro";
@@ -1244,78 +1264,69 @@
     comorbidities: []
   };
 
-  var screensEl = document.getElementById("screens");
   var screens = {};
   Array.prototype.forEach.call(document.querySelectorAll(".screen"), function (el) {
     screens[el.getAttribute("data-screen")] = el;
   });
   var backBtn = document.getElementById("backBtn");
-  var progressFill = document.getElementById("progressFill");
-  var progressLabel = document.getElementById("progressLabel");
+  var navTitle = document.getElementById("navTitle");
   var navProgress = document.getElementById("navProgress");
+  var segs = navProgress.querySelectorAll(".stepper-seg");
   var toastEl = document.getElementById("toast");
 
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     window.clearTimeout(showToast._t);
-    showToast._t = window.setTimeout(function () {
-      toastEl.classList.remove("show");
-    }, 1800);
+    showToast._t = window.setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
   }
 
-  function setScreen(name) {
+  function setScreen(name, moveFocus) {
     current = name;
+    var curIdx = order.indexOf(name);
     Object.keys(screens).forEach(function (key) {
       var el = screens[key];
       var active = key === name;
       el.classList.toggle("active", active);
+      el.setAttribute("data-pos", active ? "current" : (order.indexOf(key) < curIdx ? "before" : "after"));
       el.setAttribute("aria-hidden", active ? "false" : "true");
       try { el.inert = !active; } catch (e) {}
-      if (active) { el.scrollTop = 0; el.querySelector(".screen-inner") && (el.querySelector(".screen-inner").scrollTop = 0); }
+      if (active) { var inner = el.querySelector(".screen-inner"); if (inner) inner.scrollTop = 0; }
     });
 
     var qIndex = questionSteps.indexOf(name);
-    if (qIndex > -1) {
-      var pct = ((qIndex) / questionSteps.length) * 100 + (100 / questionSteps.length) * 0.18;
-      progressFill.style.width = Math.min(100, ((qIndex + 1) / questionSteps.length) * 100) + "%";
-      progressLabel.textContent = "Step " + (qIndex + 1) + " of " + questionSteps.length;
-      navProgress.setAttribute("aria-valuenow", String(qIndex + 1));
-      navProgress.style.visibility = "visible";
-    } else if (name === "review") {
-      progressFill.style.width = "100%";
-      progressLabel.textContent = "Review";
-      navProgress.style.visibility = "visible";
-    } else if (name === "results") {
-      progressFill.style.width = "100%";
-      progressLabel.textContent = "Complete";
-      navProgress.style.visibility = "visible";
-    } else {
-      progressFill.style.width = "0%";
-      progressLabel.textContent = "";
-      navProgress.style.visibility = "hidden";
-    }
+    var filled = qIndex > -1 ? qIndex + 1 : (name === "review" || name === "results" ? 5 : 0);
+    Array.prototype.forEach.call(segs, function (s, i) { s.classList.toggle("is-done", i < filled); });
+    navProgress.setAttribute("aria-valuenow", String(filled));
+    navProgress.classList.toggle("is-hidden", name === "intro");
+    navTitle.textContent = qIndex > -1 ? "Step " + (qIndex + 1) + " of " + questionSteps.length
+      : name === "review" ? "Review" : name === "results" ? "Results" : "";
 
     backBtn.hidden = name === "intro";
 
     if (name === "review") { renderReview(); }
     if (name === "results") { renderResults(); }
+
+    if (moveFocus) {
+      var h = screens[name].querySelector(".title-large");
+      if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }
   }
 
   function goToScreen(name) {
-    if (order.indexOf(name) > -1) setScreen(name);
+    if (order.indexOf(name) > -1) setScreen(name, true);
   }
 
   function goRelative(delta) {
     var idx = order.indexOf(current);
     var next = order[idx + delta];
-    if (next) setScreen(next);
+    if (next) setScreen(next, true);
   }
 
   backBtn.addEventListener("click", function () { editReturnTo = null; goRelative(-1); });
   document.getElementById("startBtn").addEventListener("click", function () { goRelative(1); });
-  document.getElementById("editBtn").addEventListener("click", function () { editReturnTo = null; setScreen("review"); syncAllSelections(); });
-  document.getElementById("talkBtn").addEventListener("click", function () { showToast("Marked for discussion with patient."); });
+  document.getElementById("editBtn").addEventListener("click", function () { editReturnTo = null; setScreen("review", true); syncAllSelections(); });
+  document.getElementById("talkBtn").addEventListener("click", function () { showToast("Marked for discussion with patient"); });
 
   function resetApp() {
     answers.goal = null;
@@ -1325,7 +1336,7 @@
     answers.comorbidities = [];
     editReturnTo = null;
     syncAllSelections();
-    setScreen("intro");
+    setScreen("intro", true);
   }
   document.getElementById("startOverBtn").addEventListener("click", resetApp);
 
@@ -1344,6 +1355,15 @@
       });
       updateContinueState(screens[step]);
     });
+    updateDmNote();
+  }
+
+  function updateDmNote() {
+    var note = document.getElementById("dmNote");
+    note.hidden = !((answers.goal === "diabetes" || answers.goal === "both") &&
+      (answers.diabetesStatus === "none" || answers.diabetesStatus === "prediabetes"));
+    document.getElementById("masldNote").hidden =
+      !(answers.comorbidities.indexOf("fatty-liver") > -1 && answers.comorbidities.indexOf("mash") < 0);
   }
 
   function updateContinueState(screenEl) {
@@ -1384,6 +1404,7 @@
         });
       }
       updateContinueState(group.closest(".screen"));
+      updateDmNote();
     });
   });
 
@@ -1392,7 +1413,7 @@
       if (editReturnTo) {
         var target = editReturnTo;
         editReturnTo = null;
-        setScreen(target);
+        setScreen(target, true);
       } else {
         goRelative(1);
       }
@@ -1404,12 +1425,12 @@
   var GOAL_LABEL = { "weight-loss": "Weight loss", "diabetes": "Type 2 diabetes management", "both": "Both weight loss and diabetes" };
   var BMI_LABEL = { "under25": "Under 25", "25-29": "25–29.9 (overweight)", "30-34": "30–34.9 (obesity class I)", "35plus": "35 and above (obesity class II+)", "unsure": "Not yet calculated" };
   var DIABETES_LABEL = { "none": "No", "prediabetes": "Prediabetes", "type2": "Yes, type 2 diabetes" };
-  var DELIVERY_LABEL = { "injection": "Weekly injection", "oral": "Daily oral pill", "either": "No preference" };
-  var COMORBID_LABEL = { "cardiovascular": "ASCVD", "bp": "Hypertension", "cholesterol": "Hyperlipidemia", "sleep-apnea": "Obstructive sleep apnea", "fatty-liver": "MASLD", "ckd": "Chronic kidney disease", "none": "None of these" };
+  var DELIVERY_LABEL = { "injection": "Weekly injection", "oral": "Daily pill", "either": "No preference" };
+  var COMORBID_LABEL = { "cardiovascular": "ASCVD", "bp": "Hypertension", "cholesterol": "Hyperlipidemia", "sleep-apnea": "Obstructive sleep apnea", "fatty-liver": "MASLD", "mash": "MASH with F2–F3 fibrosis", "ckd": "Chronic kidney disease", "none": "None of these" };
 
   var REVIEW_ROWS = [
     { step: "goal", label: "Treatment goal", value: function () { return GOAL_LABEL[answers.goal] || "—"; } },
-    { step: "bmi", label: "BMI range", value: function () { return BMI_LABEL[answers.bmiRange] || "—"; } },
+    { step: "bmi", label: "BMI", value: function () { return BMI_LABEL[answers.bmiRange] || "—"; } },
     { step: "diabetes", label: "Type 2 diabetes", value: function () { return DIABETES_LABEL[answers.diabetesStatus] || "—"; } },
     { step: "delivery", label: "Delivery preference", value: function () { return DELIVERY_LABEL[answers.delivery] || "—"; } },
     { step: "comorbidities", label: "Health history", value: function () {
@@ -1432,7 +1453,7 @@
           '<span class="review-row-label">' + row.label + '</span>' +
           '<span class="review-row-value">' + row.value() + '</span>' +
         '</span>' +
-        '<span class="review-row-edit">Edit<svg class="icon"><use href="#i-chevron-right"/></svg></span>';
+        '<span class="review-row-edit">Edit<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>';
       btn.addEventListener("click", function () {
         editReturnTo = "review";
         goToScreen(row.step);
@@ -1455,9 +1476,10 @@
       sleepApneaBenefit: false,
       ckdBenefit: false,
       liverBenefit: true,
+      liverApproved: true,
       rankedTopA1c: false,
-      desc: "Once-weekly injection approved for chronic weight management, and to help lower cardiovascular risk in adults with heart disease.",
-      dosing: "Starts at 0.25 mg weekly for 4 weeks (dose-escalation only, not effective for weight loss), then increases every 4 weeks toward a maintenance dose of 2.4 mg weekly.",
+      desc: "Once-weekly injection approved for chronic weight management, to help lower cardiovascular risk in adults with heart disease, and (accelerated approval) for noncirrhotic MASH with moderate-to-advanced liver fibrosis (stages F2–F3).",
+      dosing: "Starts at 0.25 mg weekly for 4 weeks (dose-escalation only, not effective for weight loss), then increases every 4 weeks toward a maintenance dose of 2.4 mg weekly. For weight reduction, patients who have tolerated 2.4 mg for at least 4 weeks may increase to Wegovy HD 7.2 mg weekly if additional weight reduction is clinically indicated.",
       sideEffects: ["Nausea, vomiting, diarrhea, constipation", "Decreased appetite", "Injection site reactions", "Fatigue"],
       notFor: ["Personal or family history of medullary thyroid carcinoma or MEN 2", "Known hypersensitivity to semaglutide", "Pregnancy", "History of pancreatitis (use caution)"]
     },
@@ -1473,6 +1495,7 @@
       ckdBenefit: false,
       liverBenefit: true,
       rankedTopA1c: false,
+      weightHeadToHeadWin: true,
       desc: "Once-weekly injection approved for chronic weight management, and for moderate-to-severe obstructive sleep apnea with obesity.",
       dosing: "Starts at 2.5 mg weekly for 4 weeks (dose-escalation only), then increases in 2.5 mg increments every 4 weeks as tolerated, toward a maintenance dose of 5–15 mg weekly.",
       sideEffects: ["Nausea, vomiting, diarrhea, constipation", "Decreased appetite", "Injection site reactions", "Fatigue"],
@@ -1513,8 +1536,8 @@
       notFor: ["Personal or family history of medullary thyroid carcinoma or MEN 2", "Known hypersensitivity to tirzepatide", "Pregnancy", "History of diabetic retinopathy (monitor closely if present)"]
     },
     {
-      id: "rybelsus",
-      brand: "Rybelsus",
+      id: "ozempic-oral",
+      brand: "Ozempic (pill)",
       generic: "oral semaglutide",
       form: "oral",
       category: "diabetes",
@@ -1524,8 +1547,8 @@
       ckdBenefit: false,
       liverBenefit: false,
       rankedTopA1c: false,
-      desc: "A once-daily pill approved for type 2 diabetes, also shown to help lower cardiovascular risk in adults with type 2 diabetes and established heart disease.",
-      dosing: "Starts at 3 mg daily for 30 days (dose-escalation only), then 7 mg daily; may increase to 14 mg daily after at least 30 days if additional glycemic control is needed. Taken on an empty stomach with no more than 4 oz of water, at least 30 minutes before food, other medications, or drink.",
+      desc: "A once-daily pill (the updated formulation of oral semaglutide, formerly sold as Rybelsus) approved for type 2 diabetes, and to help lower cardiovascular risk in adults with type 2 diabetes who are at high risk for cardiovascular events.",
+      dosing: "Starts at 1.5 mg daily for 30 days (dose-escalation only, not effective for glycemic control), then 4 mg daily; on day 61 or later may increase to 9 mg daily if additional glycemic control is needed. Not interchangeable mg-for-mg with the older Rybelsus 3/7/14 mg tablets. Taken on an empty stomach with no more than 4 oz of water, at least 30 minutes before food, other medications, or drink.",
       sideEffects: ["Nausea, vomiting, diarrhea, constipation", "Decreased appetite", "Abdominal pain"],
       notFor: ["Personal or family history of medullary thyroid carcinoma or MEN 2", "Known hypersensitivity to semaglutide", "Pregnancy", "History of pancreatitis (use caution)"]
     },
@@ -1545,6 +1568,23 @@
       dosing: "Starts at 1.5 mg daily for 30 days (dose-escalation only), then 4 mg for 30 days, then 9 mg for 30 days, reaching a maintenance dose of 25 mg daily around day 91. Taken on an empty stomach with no more than 4 oz of water, at least 30 minutes before food, other medications, or drink.",
       sideEffects: ["Nausea, vomiting, diarrhea, constipation", "Decreased appetite", "Abdominal pain"],
       notFor: ["Personal or family history of medullary thyroid carcinoma or MEN 2", "Known hypersensitivity to semaglutide", "Pregnancy", "History of pancreatitis (use caution)"]
+    },
+    {
+      id: "foundayo",
+      brand: "Foundayo",
+      generic: "orforglipron",
+      form: "oral",
+      category: "weight-loss",
+      cvBenefit: false,
+      cvBenefitEstablished: false,
+      sleepApneaBenefit: false,
+      ckdBenefit: false,
+      liverBenefit: false,
+      rankedTopA1c: false,
+      desc: "Once-daily non-peptide pill approved for chronic weight management in adults with obesity, or overweight with at least one weight-related condition. Can be taken any time of day, with or without food.",
+      dosing: "Starts at 0.8 mg daily, then 2.5 mg, then 5.5 mg, each step after at least 30 days. May increase further to 9 mg, 14.5 mg, or 17.2 mg (maximum) based on response and tolerability. Maximum 9 mg daily with a strong CYP3A4 inhibitor.",
+      sideEffects: ["Nausea, vomiting, diarrhea, constipation", "Decreased appetite", "Abdominal pain"],
+      notFor: ["Personal or family history of medullary thyroid carcinoma or MEN 2", "Known serious hypersensitivity to orforglipron", "Pregnancy", "Severe hepatic impairment or severe gastroparesis (not recommended)", "Oral hormonal contraceptives: switch to non-oral or add barrier method for 30 days after starting and after each dose increase"]
     }
   ];
 
@@ -1604,8 +1644,26 @@
     if (opt.category === "diabetes" && a.goal === "diabetes") {
       score += 2;
     }
-    // With two oral options now on the market (Rybelsus for diabetes,
-    // Wegovy pill for weight management), a patient who asked for a pill
+    // Round 7: when the goal is "both" and type 2 diabetes is confirmed, the
+    // diagnosis outranks the weight goal (CV and A1c evidence for the diabetes
+    // options was established in T2D). +1 resolves the both/T2D ties that
+    // were otherwise broken by catalog order.
+    if (opt.category === "diabetes" && a.goal === "both" && a.diabetesStatus === "type2") {
+      score += 2;
+    }
+    // Round 7: SURMOUNT-5 (Aronne, NEJM 2025) showed tirzepatide superior to
+    // semaglutide for weight reduction head-to-head, in adults with obesity
+    // WITHOUT type 2 diabetes -- so the bonus is scoped to that population,
+    // mirroring how the A1c ranking below is scoped to type 2 only. Not applied
+    // with established ASCVD: there, cardiovascular-outcomes evidence (SELECT)
+    // outranks a difference in weight loss.
+    if (opt.weightHeadToHeadWin && (a.goal === "weight-loss" || a.goal === "both") && a.diabetesStatus !== "type2" &&
+        a.comorbidities.indexOf("cardiovascular") < 0) {
+      score += 1;
+      reasons.push("Greater weight loss than semaglutide in a head-to-head trial (SURMOUNT-5)");
+    }
+    // With oral options in both categories (Ozempic pill, formerly Rybelsus,
+    // for diabetes; Wegovy pill and Foundayo for weight management), a patient who asked for a pill
     // and whose stated goal includes weight loss ("weight-loss" or "both")
     // can tie between the two on points alone even though only one is
     // actually approved for weight management. Scoped narrowly to oral
@@ -1686,9 +1744,18 @@
       score += 3;
       reasons.push("Also approved to help slow chronic kidney disease");
     }
-    if (a.comorbidities.indexOf("fatty-liver") > -1 && opt.liverBenefit) {
+    // Round 7c: the liver question is split. Wegovy injection's FDA approval
+    // (ESSENCE, accelerated) is for confirmed noncirrhotic MASH with F2-F3
+    // fibrosis only -- that earns the approval-level bonus. Round 7c (option 2):
+    // MASLD without confirmed MASH is not an indication for any GLP-1, so it
+    // does not score at all; the results screen prompts a fibrosis check instead.
+    var hasMash = a.comorbidities.indexOf("mash") > -1;
+    if (hasMash && opt.liverApproved) {
       score += 3;
-      reasons.push("Trial evidence shows improvement in MASLD-related liver fat and fibrosis");
+      reasons.push("Approved for MASH with moderate-to-advanced fibrosis (F2–F3, noncirrhotic)");
+    } else if (hasMash && opt.liverBenefit) {
+      score += 1;
+      reasons.push("Trial evidence shows improvement in liver fat and fibrosis");
     }
 
     // Network meta-analysis data (type 2 diabetes only) ranks tirzepatide as the
@@ -1702,11 +1769,11 @@
       reasons.push("Ranked most effective for A1c and blood sugar control in comparative trial data");
     }
 
-    if (opt.id === "rybelsus" && a.delivery === "oral") {
+    if (opt.id === "ozempic-oral" && a.delivery === "oral") {
       reasons.push("The only oral GLP-1 option approved for type 2 diabetes");
     }
-    if (opt.id === "wegovy-oral" && a.delivery === "oral") {
-      reasons.push("The only oral GLP-1 option approved for weight management");
+    if (opt.id === "foundayo" && a.delivery === "oral") {
+      reasons.push("Can be taken any time of day, with no food or water restrictions");
     }
 
     // Weight-management-labeled options need an actual clinical rationale —
@@ -1729,9 +1796,13 @@
     // scoring bonus above. "BMI not yet calculated" can't be ruled in or
     // out, so it isn't gated.
     if (opt.category === "weight-loss") {
+      // Round 7: only the conditions the weight-management labels name
+      // (hypertension, dyslipidemia, type 2 diabetes, OSA, CVD). CKD and
+      // MASLD do not qualify a BMI 27-29.9 patient on their own.
       var hasWeightRelatedComorbidity =
-        (a.comorbidities.length && a.comorbidities[0] !== "none") ||
+        ["bp", "cholesterol", "sleep-apnea", "cardiovascular"].some(function (c) { return a.comorbidities.indexOf(c) > -1; }) ||
         a.diabetesStatus === "type2";
+      var obeseOrUnknown = a.bmiRange === "30-34" || a.bmiRange === "35plus" || a.bmiRange === "unsure";
       var weightMgmtBmiQualifies =
         a.bmiRange === "30-34" || a.bmiRange === "35plus" || a.bmiRange === "unsure" ||
         (a.bmiRange === "25-29" && hasWeightRelatedComorbidity);
@@ -1739,15 +1810,27 @@
         weightMgmtBmiQualifies && (
           a.goal === "weight-loss" || a.goal === "both" ||
           (a.comorbidities.indexOf("cardiovascular") > -1 && opt.cvBenefit) ||
-          (a.comorbidities.indexOf("sleep-apnea") > -1 && opt.sleepApneaBenefit) ||
-          (a.comorbidities.indexOf("fatty-liver") > -1 && opt.liverBenefit)
+          // Zepbound's OSA label is for adults with obesity (BMI >=30).
+          (a.comorbidities.indexOf("sleep-apnea") > -1 && opt.sleepApneaBenefit && obeseOrUnknown)
+          // Round 7: MASLD alone no longer qualifies a weight-management option
+          // without a weight goal -- Wegovy's liver label is for confirmed MASH
+          // F2-F3, which this app does not collect.
         );
       // Zero out the reasons along with the score -- otherwise a card that's
       // only showing up because nothing else qualifies (fallback state) can
       // still display "Approved for chronic weight management," which is
       // exactly the claim this gate just determined isn't true for this
       // patient's BMI.
-      if (!weightLossIndicated) { score = 0; reasons = []; }
+      if (!weightLossIndicated) {
+        if (hasMash && opt.liverApproved) {
+          // Round 7c: on-label for MASH F2-F3 even without a weight indication.
+          // Rebuild the score from the MASH indication and delivery fit only, so
+          // no weight-management claim is shown for a patient who doesn't qualify.
+          score = 3 + (a.delivery === opt.form ? 3 : a.delivery === "either" ? 1 : -8);
+          reasons = (a.delivery === opt.form ? ["Matches your weekly injection preference"] : [])
+            .concat(["Approved for MASH with moderate-to-advanced fibrosis (F2–F3, noncirrhotic)"]);
+        } else { score = 0; reasons = []; }
+      }
     }
 
     // Symmetrically, a diabetes-category option needs an actual rationale —
@@ -1756,9 +1839,10 @@
     // a pure weight-loss goal could see a diabetes-only drug surface purely
     // because they picked "no preference" on delivery.
     if (opt.category === "diabetes") {
-      var diabetesIndicated =
-        a.goal === "diabetes" || a.goal === "both" ||
-        a.diabetesStatus === "type2" || a.diabetesStatus === "prediabetes";
+      // Round 7: FDA labels for Ozempic, Mounjaro and the Ozempic pill are for
+      // type 2 diabetes only. No GLP-1 is labeled for prediabetes, and a stated
+      // diabetes goal without a diagnosis is not an indication.
+      var diabetesIndicated = a.diabetesStatus === "type2";
       if (!diabetesIndicated) { score = 0; reasons = []; }
     }
 
@@ -1769,9 +1853,14 @@
     return form === "oral" ? "i-pill" : "i-syringe";
   }
 
+  function formLabel(form) {
+    return form === "oral" ? "Daily pill" : "Weekly injection";
+  }
+
+  var lastReasons = {};
+
   function renderResults() {
     var list = document.getElementById("resultList");
-    var summary = document.getElementById("resultsSummary");
     var fallbackBanner = document.getElementById("resultFallbackBanner");
     list.innerHTML = "";
 
@@ -1791,61 +1880,89 @@
     }
 
     fallbackBanner.hidden = !isFallback;
-    summary.textContent = "Based on the inputs, here" + "'" + "s how these GLP‑1 options line up clinically.";
-
     var topScore = scored.length ? scored[0].score : 0;
 
-    scored.forEach(function (item, i) {
-      var opt = item.opt;
-      var card = document.createElement("article");
-      card.className = "result-card";
+    // Display order only: the delivery-preference reason restates the form
+    // badge, so clinical reasons lead. Scoring and the full list are unchanged.
+    function ordered(reasons) {
+      var rs = reasons.length ? reasons.slice() : ["Limited direct matches. Weigh against full clinical context"];
+      return rs.filter(function (r) { return r.indexOf("Matches your") !== 0; })
+        .concat(rs.filter(function (r) { return r.indexOf("Matches your") === 0; }));
+    }
+    function prefers(opt) { return answers.delivery === opt.form; }
+    function chips(reasons, limit) {
+      var rs = ordered(reasons).filter(function (r) { return r.indexOf("Matches your") !== 0; });
+      if (!rs.length) rs = ordered(reasons);
+      var shown = limit ? rs.slice(0, limit) : rs;
+      var html = shown.map(function (r) { return '<li class="reason-chip">' + r + '</li>'; }).join("");
+      if (limit && rs.length > limit) html += '<li class="reason-more">+' + (rs.length - limit) + ' more in details</li>';
+      return html;
+    }
+    lastReasons = {};
+    scored.forEach(function (s) { lastReasons[s.opt.id] = ordered(s.reasons); });
 
-      var badge = (i === 0 && !isFallback)
-        ? '<span class="result-badge"><span class="result-badge-dot"></span>Best match</span>'
-        : "";
-
-      var reasons = item.reasons.length
-        ? item.reasons
-        : ["Limited direct matches — weigh against full clinical context"];
-
-      var strength = "";
-      if (!isFallback && i > 0 && topScore > 0) {
-        var gap = topScore - item.score;
-        var label = gap <= 3 ? "Close alternative" : "Also approved";
-        var pct = Math.max(15, Math.min(100, Math.round((item.score / topScore) * 100)));
-        strength =
-          '<div class="result-strength">' +
-            '<div class="result-strength-track"><div class="result-strength-fill" style="width:' + pct + '%"></div></div>' +
-            '<span class="result-strength-label">' + label + '</span>' +
-          '</div>';
-      }
-
-      card.innerHTML =
-        badge +
-        '<div class="result-head">' +
-          '<div>' +
-            '<div class="result-name">' + opt.brand + '</div>' +
-            '<div class="result-generic">' + opt.generic + '</div>' +
-          '</div>' +
-          '<span class="result-form"><svg class="icon"><use href="#' + iconFor(opt.form) + '"/></svg>' + (opt.form === "oral" ? "Daily pill" : "Weekly injection") + '</span>' +
+    if (!isFallback && scored.length) {
+      var top = scored[0];
+      var hero = document.createElement("article");
+      hero.className = "result-card result-hero";
+      hero.innerHTML =
+        '<div class="hero-top">' +
+          '<span class="result-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Best match</span>' +
+          '<span class="result-form"><svg class="icon" aria-hidden="true"><use href="#' + iconFor(top.opt.form) + '"/></svg>' + formLabel(top.opt.form) + (prefers(top.opt) ? ', as preferred' : '') + '</span>' +
         '</div>' +
-        strength +
-        '<p class="result-desc">' + opt.desc + '</p>' +
-        '<div class="result-reasons">' + reasons.map(function (r) { return '<span class="reason-chip">' + r + '</span>'; }).join("") + '</div>' +
-        '<button type="button" class="result-learn" data-drug-id="' + opt.id + '">Learn more<svg class="icon"><use href="#i-chevron-right"/></svg></button>';
+        '<h2 class="result-name">' + top.opt.brand + '</h2>' +
+        '<p class="result-generic">' + top.opt.generic + '</p>' +
+        '<ul class="result-reasons" aria-label="Why it matches">' + chips(top.reasons) + '</ul>' +
+        '<button type="button" class="result-learn" data-drug-id="' + top.opt.id + '" aria-haspopup="dialog">Dosing and safety<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>';
+      list.appendChild(hero);
+    }
 
-      list.appendChild(card);
-    });
+    var rest = isFallback ? scored : scored.slice(1);
+    if (rest.length) {
+      var header = document.createElement("h2");
+      header.className = "group-header";
+      header.textContent = isFallback ? "Closest available" : "Also consider";
+      list.appendChild(header);
+
+      var group = document.createElement("div");
+      group.className = "alt-group";
+      rest.forEach(function (item) {
+        var opt = item.opt;
+        var strength = "";
+        if (!isFallback && topScore > 0) {
+          var gap = topScore - item.score;
+          var label = gap === 0 ? "Equivalent option" : gap <= 3 ? "Close alternative" : "Also approved";
+          var pct = Math.max(15, Math.min(100, Math.round((item.score / topScore) * 100)));
+          strength = '<span class="result-strength"><span class="meter" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' + label + '</span>';
+        }
+        var card = document.createElement("article");
+        card.className = "result-card result-alt";
+        card.innerHTML =
+          '<button type="button" class="result-learn alt-row" data-drug-id="' + opt.id + '" aria-haspopup="dialog">' +
+            '<span class="alt-main">' +
+              '<span class="alt-head"><span class="result-name">' + opt.brand + '</span>' + strength + '</span>' +
+              '<span class="result-generic">' + opt.generic + ', ' + formLabel(opt.form).toLowerCase() + (prefers(opt) ? ', as preferred' : '') + '</span>' +
+              '<ul class="result-reasons">' + chips(item.reasons, 1) + '</ul>' +
+            '</span>' +
+            '<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>' +
+          '</button>';
+        group.appendChild(card);
+      });
+      list.appendChild(group);
+    }
   }
 
-  /* ---------------- Drug detail sheet ---------------- */
+  /* ---------------- Sheets ---------------- */
 
+  var appEl = document.getElementById("app");
   var sheetBackdrop = document.getElementById("sheetBackdrop");
   var detailSheet = document.getElementById("detailSheet");
   var sheetName = document.getElementById("sheetName");
   var sheetGeneric = document.getElementById("sheetGeneric");
   var sheetBody = document.getElementById("sheetBody");
+  var openSheetEl = null;
   var sheetReturnFocus = null;
+  var inertTargets = [document.getElementById("navbar"), document.getElementById("screens")];
 
   function catalogById(id) {
     for (var i = 0; i < CATALOG.length; i++) {
@@ -1854,63 +1971,78 @@
     return null;
   }
 
-  function openSheet(id, triggerEl) {
-    var opt = catalogById(id);
-    if (!opt) return;
+  function openSheet(sheet, triggerEl) {
+    if (openSheetEl) closeSheet(true);
+    openSheetEl = sheet;
     sheetReturnFocus = triggerEl || null;
-    sheetName.textContent = opt.brand;
-    sheetGeneric.textContent = opt.generic + " · " + (opt.form === "oral" ? "Daily pill" : "Weekly injection");
-    sheetBody.innerHTML =
-      '<div class="sheet-section">' +
-        '<p class="sheet-section-title">What it is</p>' +
-        '<p>' + opt.desc + '</p>' +
-      '</div>' +
-      '<div class="sheet-section">' +
-        '<p class="sheet-section-title">Typical dosing</p>' +
-        '<p>' + opt.dosing + '</p>' +
-      '</div>' +
-      '<div class="sheet-section">' +
-        '<p class="sheet-section-title">Common side effects</p>' +
-        '<ul>' + opt.sideEffects.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul>' +
-      '</div>' +
-      '<div class="sheet-section">' +
-        '<p class="sheet-section-title">Not appropriate if</p>' +
-        '<ul class="sheet-section-notfor">' + opt.notFor.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul>' +
-      '</div>' +
-      '<p class="sheet-note">General reference only, not full prescribing information. Confirm current labeling, dosing, and contraindications before prescribing.</p>';
-
     sheetBackdrop.hidden = false;
-    detailSheet.hidden = false;
-    // Force reflow so the show class transition plays.
-    void detailSheet.offsetHeight;
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+    inertTargets.forEach(function (el) { try { el.inert = true; } catch (e) {} });
+    void sheet.offsetHeight;
     sheetBackdrop.classList.add("show");
-    detailSheet.classList.add("show");
-    document.getElementById("sheetClose").focus();
+    sheet.classList.add("show");
+    var close = sheet.querySelector("[data-close]");
+    if (close) close.focus({ preventScroll: true });
   }
 
-  function closeSheet() {
-    if (detailSheet.hidden) return;
+  function closeSheet(immediate) {
+    var sheet = openSheetEl;
+    if (!sheet) return;
+    openSheetEl = null;
     sheetBackdrop.classList.remove("show");
-    detailSheet.classList.remove("show");
-    window.setTimeout(function () {
-      sheetBackdrop.hidden = true;
-      detailSheet.hidden = true;
-    }, 260);
-    if (sheetReturnFocus) { try { sheetReturnFocus.focus(); } catch (e) {} }
+    sheet.classList.remove("show");
+    inertTargets.forEach(function (el) { try { el.inert = false; } catch (e) {} });
+    Object.keys(screens).forEach(function (k) { try { screens[k].inert = k !== current; } catch (e) {} });
+    var hide = function () { if (openSheetEl !== sheet) { sheet.hidden = true; if (!openSheetEl) sheetBackdrop.hidden = true; } };
+    if (immediate) hide(); else window.setTimeout(hide, 400);
+    if (sheetReturnFocus) { try { sheetReturnFocus.focus({ preventScroll: true }); } catch (e) {} }
     sheetReturnFocus = null;
+  }
+
+  function openDetail(id, triggerEl) {
+    var opt = catalogById(id);
+    if (!opt) return;
+    sheetName.textContent = opt.brand;
+    sheetGeneric.textContent = opt.generic + ", " + formLabel(opt.form).toLowerCase();
+    var why = lastReasons[id] || [];
+    sheetBody.innerHTML =
+      (why.length ? '<div class="sheet-section"><p class="sheet-section-title">Why it matches this patient</p><ul>' + why.map(function (r) { return '<li>' + r + '</li>'; }).join("") + '</ul></div>' : '') +
+      '<div class="sheet-section"><p class="sheet-section-title">What it is</p><p>' + opt.desc + '</p></div>' +
+      '<div class="sheet-section"><p class="sheet-section-title">Typical dosing</p><p>' + opt.dosing + '</p></div>' +
+      '<div class="sheet-section"><p class="sheet-section-title">Common side effects</p><ul>' + opt.sideEffects.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul></div>' +
+      '<div class="sheet-section"><p class="sheet-section-title">Not appropriate if</p><ul class="notfor">' + opt.notFor.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul></div>' +
+      '<p class="sheet-note">General reference only, not full prescribing information. Confirm current labeling, dosing, and contraindications before prescribing.</p>';
+    openSheet(detailSheet, triggerEl);
   }
 
   document.getElementById("resultList").addEventListener("click", function (e) {
     var btn = e.target.closest(".result-learn");
     if (!btn) return;
-    openSheet(btn.getAttribute("data-drug-id"), btn);
+    openDetail(btn.getAttribute("data-drug-id"), btn);
   });
-  document.getElementById("sheetClose").addEventListener("click", closeSheet);
-  sheetBackdrop.addEventListener("click", closeSheet);
+  var displayBtn = document.getElementById("displayBtn");
+  displayBtn.addEventListener("click", function () { openSheet(document.getElementById("displaySheet"), displayBtn); });
+  var infoBtn = document.getElementById("infoBtn");
+  infoBtn.addEventListener("click", function () { openSheet(document.getElementById("infoSheet"), infoBtn); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
+    b.addEventListener("click", function () { closeSheet(); });
+  });
+  sheetBackdrop.addEventListener("click", function () { closeSheet(); });
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !detailSheet.hidden) closeSheet();
+    if (!openSheetEl) return;
+    if (e.key === "Escape") { closeSheet(); return; }
+    if (e.key !== "Tab") return;
+    var f = openSheetEl.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), a[href]');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  setScreen("intro");
+  setScreen("intro", false);
 })();
 </script>
+</body>
+</html>
