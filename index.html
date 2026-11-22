@@ -365,6 +365,7 @@
   /* ---------- Intro ---------- */
   .intro-inner { display: flex; flex-direction: column; padding-top: var(--sp-6); }
   .intro-mark {
+    flex-shrink: 0;
     width: 60px;
     height: 60px;
     border-radius: 16px;
@@ -401,12 +402,7 @@
     border-top: 0.5px solid var(--separator);
   }
   .intro-points .icon { width: 22px; height: 22px; color: var(--primary); }
-  .intro-disclaimer {
-    margin: var(--sp-4) var(--sp-1) 0;
-    font-size: var(--fs-footnote);
-    line-height: 1.45;
-    color: var(--text-3);
-  }
+  .intro-links { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); margin: calc(-1 * var(--sp-1)) 0 calc(-1 * var(--sp-3)); color: var(--text-3); font-size: var(--fs-footnote); }
   .brand-credit {
     margin: 0;
     text-align: center;
@@ -713,7 +709,7 @@
   .alt-group .result-alt:nth-child(3) { animation-delay: 200ms; }
   @keyframes settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  .results-foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-1); margin: 0 var(--sp-1); font-size: var(--fs-footnote); line-height: 1.45; color: var(--text-3); }
+  .results-foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-1); margin: var(--sp-3) var(--sp-1) var(--sp-4); font-size: var(--fs-footnote); line-height: 1.45; color: var(--text-3); }
   .link-btn {
     min-height: var(--tap);
     padding: 0;
@@ -861,6 +857,20 @@
     .sheet { padding-bottom: calc(var(--sp-6) + env(safe-area-inset-bottom)); }
   }
 
+  /* ---------- Short screens: keep the intro on one screen without scrolling ---------- */
+  @media (max-height: 800px) {
+    .intro-inner { padding-top: var(--sp-1); }
+    .intro-mark { width: 44px; height: 44px; border-radius: 12px; margin-bottom: var(--sp-3); }
+    .intro-mark .icon { width: 24px; height: 24px; }
+    .intro-inner .sub { margin-bottom: var(--sp-3); }
+    .intro-points li { min-height: var(--tap); padding-top: var(--sp-1); padding-bottom: var(--sp-1); }
+  }
+  @media (max-height: 640px) {
+    .intro-mark { display: none; }
+    .intro-inner .title-large { font-size: calc(26px * var(--ts)); }
+    .intro-inner .sub { margin-bottom: var(--sp-2); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .screen, .screen[data-pos="before"] { transform: none; }
     *, *::before, *::after {
@@ -940,11 +950,10 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Based on current FDA labeling, RCTs and meta-analyses</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg>Decision support only. You make the call.</li>
             </ul>
-            <p class="intro-disclaimer">Not a medical device. Not FDA-cleared or reviewed. For use by licensed clinicians as decision support only. The full disclaimer is on the results screen.</p>
           </div>
           <div class="cta-bar">
             <button type="button" class="btn btn-primary" id="startBtn">Get started</button>
-            <p class="brand-credit">MDGadgetz LLC</p>
+            <p class="intro-links"><button type="button" class="link-btn" id="infoBtn" aria-haspopup="dialog">Disclaimer and references</button><span aria-hidden="true">&middot;</span><button type="button" class="link-btn" id="aboutBtn" aria-haspopup="dialog">About</button></p>
           </div>
         </section>
 
@@ -1115,7 +1124,7 @@
             <h1 class="title-large" id="t-results" tabindex="-1">Options for this patient</h1>
             <div class="result-fallback-banner" id="resultFallbackBanner" role="status" hidden>No option is a strong match for this combination. These are the closest available, based on partial matches only. Review carefully.</div>
             <div class="result-list" id="resultList" aria-live="polite"></div>
-            <p class="results-foot">Decision support only. Not a medical device.<button type="button" class="link-btn" id="infoBtn" aria-haspopup="dialog">Disclaimer and references</button></p>
+            <p class="results-foot">Decision support only. Not a medical device.</p>
           </div>
           <div class="cta-bar">
             <button type="button" class="btn btn-primary" id="talkBtn">Discuss with patient</button>
@@ -1186,8 +1195,47 @@
             <li>Wharton S, Lingvay I, Bogdanski P, Duque do Vale R, Jacob S, Karlsson T, et al; for the OASIS 4 Study Group. Oral semaglutide at a dose of 25 mg in adults with overweight or obesity. N Engl J Med. 2025;393(11):1077&ndash;87. doi:<a href="https://doi.org/10.1056/NEJMoa2500969" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2500969</a></li>
             <li>Nicholls SJ, Pavo I, Bhatt DL, Buse JB, Del Prato S, Kahn SE, et al; for the SURPASS-CVOT Investigators. Cardiovascular outcomes with tirzepatide versus dulaglutide in type 2 diabetes. N Engl J Med. 2025;393(24):2409&ndash;20. doi:<a href="https://doi.org/10.1056/NEJMoa2505928" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2505928</a></li>
             <li>Aronne LJ, Horn DB, le Roux CW, Ho W, Falcon BL, Gomez Valderas E, et al; for the SURMOUNT-5 Trial Investigators. Tirzepatide as compared with semaglutide for the treatment of obesity. N Engl J Med. 2025;393(1). doi:<a href="https://doi.org/10.1056/NEJMoa2416394" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2416394</a></li>
+            <li>Sanyal AJ, Newsome PN, Kliers I, &Oslash;stergaard LH, Long MT, Kj&aelig;r MS, et al; for the ESSENCE Study Group. Phase 3 trial of semaglutide in metabolic dysfunction&ndash;associated steatohepatitis. N Engl J Med. 2025;392(21):2089&ndash;99. doi:<a href="https://doi.org/10.1056/NEJMoa2413258" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2413258</a></li>
+            <li>Wharton S, Aronne LJ, Stefanski A, Alfaris NF, Ciudin A, Yokote K, et al; for the ATTAIN-1 Trial Investigators. Orforglipron, an oral small-molecule GLP-1 receptor agonist for obesity treatment. N Engl J Med. 2025;393(18):1796&ndash;806. doi:<a href="https://doi.org/10.1056/NEJMoa2511774" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2511774</a></li>
+            <li>Horn DB, Ryan DH, Giljanovic Kis S, Alves B, Mu Y, Kim SG, et al. Orforglipron, an oral small-molecule GLP-1 receptor agonist, for the treatment of obesity in people with type 2 diabetes (ATTAIN-2): a phase 3, double-blind, randomised, multicentre, placebo-controlled trial. Lancet. 2025;406(10522):2927&ndash;44. doi:<a href="https://doi.org/10.1016/S0140-6736(25)02165-8" target="_blank" rel="noopener noreferrer">10.1016/S0140-6736(25)02165-8</a></li>
+            <li>McGuire DK, Marx N, Mulvagh SL, Deanfield JE, Inzucchi SE, Pop-Busui R, et al; for the SOUL Study Group. Oral semaglutide and cardiovascular outcomes in high-risk type 2 diabetes. N Engl J Med. 2025;392(20):2001&ndash;12. doi:<a href="https://doi.org/10.1056/NEJMoa2501006" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2501006</a></li>
+            <li>Wharton S, Freitas P, Hjelmes&aelig;th J, Kabisch M, Kandler K, Lingvay I, et al; for the STEP UP trial group. Once-weekly semaglutide 7&middot;2 mg in adults with obesity (STEP UP): a randomised, controlled, phase 3b trial. Lancet Diabetes Endocrinol. 2025;13(11):949&ndash;63. doi:<a href="https://doi.org/10.1016/S2213-8587(25)00226-8" target="_blank" rel="noopener noreferrer">10.1016/S2213-8587(25)00226-8</a></li>
+            <li>Lingvay I, Bergenheim SJ, Buse JB, Freitas P, Garvey WT, Harder-Lauridsen NM, et al; for the STEP UP T2D trial group. Once-weekly semaglutide 7&middot;2 mg in adults with obesity and type 2 diabetes (STEP UP T2D): a randomised, controlled, phase 3b trial. Lancet Diabetes Endocrinol. 2025;13(11):935&ndash;48. doi:<a href="https://doi.org/10.1016/S2213-8587(25)00225-6" target="_blank" rel="noopener noreferrer">10.1016/S2213-8587(25)00225-6</a></li>
+            <li>US Food and Drug Administration. NDA 220934 approval letter: Foundayo (orforglipron) tablets. Silver Spring (MD): FDA; 2026 Apr 1. Available from: <a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">accessdata.fda.gov</a></li>
+            <li>US Food and Drug Administration. NDA 213051/S-030 supplement approval letter: Ozempic (semaglutide) tablets and Rybelsus (semaglutide) tablets. Silver Spring (MD): FDA; 2026. Available from: <a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213051Orig1s030ltr.pdf" target="_blank" rel="noopener noreferrer">accessdata.fda.gov</a></li>
+            <li>Novo Nordisk Inc. Wegovy&reg; approved by FDA for the treatment of adults with noncirrhotic MASH with moderate to advanced liver fibrosis [press release]. Plainsboro (NJ): Novo Nordisk; 2025 Aug 15. Available from: <a href="https://www.novonordisk-us.com/media/news-archive/news-details.html?id=916417" target="_blank" rel="noopener noreferrer">novonordisk-us.com</a></li>
+            <li>Novo Nordisk Inc. FDA approval of Wegovy&reg; HD (semaglutide) injection 7.2 mg [press release]. Plainsboro (NJ): Novo Nordisk; 2026 Mar 19. Available from: <a href="https://www.novonordisk-us.com/media/news-archive/news-details.html?id=916517" target="_blank" rel="noopener noreferrer">novonordisk-us.com</a></li>
+            <li>Lincoff AM, Brown-Frandsen K, Colhoun HM, Deanfield J, Emerson SS, Esbjerg S, et al; for the SELECT Trial Investigators. Semaglutide and cardiovascular outcomes in obesity without diabetes. N Engl J Med. 2023;389(24):2221&ndash;32. doi:<a href="https://doi.org/10.1056/NEJMoa2307563" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2307563</a></li>
+            <li>Marso SP, Bain SC, Consoli A, Eliaschewitz FG, J&oacute;dar E, Leiter LA, et al; for the SUSTAIN-6 Investigators. Semaglutide and cardiovascular outcomes in patients with type 2 diabetes. N Engl J Med. 2016;375(19):1834&ndash;44. doi:<a href="https://doi.org/10.1056/NEJMoa1607141" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa1607141</a></li>
+            <li>Perkovic V, Tuttle KR, Rossing P, Mahaffey KW, Mann JFE, Bakris G, et al; for the FLOW Trial Committees and Investigators. Effects of semaglutide on chronic kidney disease in patients with type 2 diabetes. N Engl J Med. 2024;391(2):109&ndash;21. doi:<a href="https://doi.org/10.1056/NEJMoa2403347" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2403347</a></li>
+            <li>Malhotra A, Grunstein RR, Fietze I, Weaver TE, Redline S, Azarbarzin A, et al; for the SURMOUNT-OSA Investigators. Tirzepatide for the treatment of obstructive sleep apnea and obesity. N Engl J Med. 2024;391(13):1193&ndash;205. doi:<a href="https://doi.org/10.1056/NEJMoa2404881" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2404881</a></li>
+            <li>Loomba R, Hartman ML, Lawitz EJ, Vuppalanchi R, Boursier J, Bugianesi E, et al; for the SYNERGY-NASH Investigators. Tirzepatide for metabolic dysfunction&ndash;associated steatohepatitis with liver fibrosis. N Engl J Med. 2024;391(4):299&ndash;310. doi:<a href="https://doi.org/10.1056/NEJMoa2401943" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2401943</a></li>
+            <li>Wilding JPH, Batterham RL, Calanna S, Davies M, Van Gaal LF, Lingvay I, et al; for the STEP 1 Study Group. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med. 2021;384(11):989&ndash;1002. doi:<a href="https://doi.org/10.1056/NEJMoa2032183" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2032183</a></li>
+            <li>Jastreboff AM, Aronne LJ, Ahmad NN, Wharton S, Connery L, Alves B, et al; for the SURMOUNT-1 Investigators. Tirzepatide once weekly for the treatment of obesity. N Engl J Med. 2022;387(3):205&ndash;16. doi:<a href="https://doi.org/10.1056/NEJMoa2206038" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2206038</a></li>
+            <li>Fr&iacute;as JP, Davies MJ, Rosenstock J, P&eacute;rez Manghi FC, Fern&aacute;ndez Land&oacute; L, Bergman BK, et al; for the SURPASS-2 Investigators. Tirzepatide versus semaglutide once weekly in patients with type 2 diabetes. N Engl J Med. 2021;385(6):503&ndash;15. doi:<a href="https://doi.org/10.1056/NEJMoa2107519" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2107519</a></li>
           </ol>
         </div>
+      </div>
+
+      <div class="sheet" id="aboutSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 class="sheet-name" id="aboutTitle">About</h2>
+          <button type="button" class="sheet-close" data-close aria-label="Close"><span><svg class="icon"><use href="#i-close"/></svg></span></button>
+        </div>
+        <div class="sheet-section">
+          <p class="sheet-section-title">GLP&#8209;1 Match</p>
+          <p>A clinician-facing decision-support tool that matches a patient's treatment goal, BMI, diabetes status, delivery preference and comorbidities against FDA-approved GLP&#8209;1 indications and trial evidence.</p>
+        </div>
+        <div class="sheet-section">
+          <p class="sheet-section-title">Developer</p>
+          <p>Developed by MDGadgetz LLC.</p>
+        </div>
+        <div class="sheet-section">
+          <p class="sheet-section-title">License</p>
+          <p>Copyright &copy; 2026 MDGadgetz LLC.</p>
+        </div>
+        <p class="sheet-note">This software is a design/educational prototype and is not a medical device. It is not intended to diagnose, treat, cure, or prevent any disease, and must not be used as the sole basis for a clinical or prescribing decision.</p>
       </div>
 
       <div class="home-indicator" aria-hidden="true"></div>
@@ -2025,6 +2073,8 @@
   displayBtn.addEventListener("click", function () { openSheet(document.getElementById("displaySheet"), displayBtn); });
   var infoBtn = document.getElementById("infoBtn");
   infoBtn.addEventListener("click", function () { openSheet(document.getElementById("infoSheet"), infoBtn); });
+  var aboutBtn = document.getElementById("aboutBtn");
+  aboutBtn.addEventListener("click", function () { openSheet(document.getElementById("aboutSheet"), aboutBtn); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
     b.addEventListener("click", function () { closeSheet(); });
   });

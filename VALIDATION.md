@@ -291,3 +291,25 @@ Final run on the shipped file (same 500 profiles):
 - **Random suites:** 100% correct behavior in both the 100-case and 50-case suites (0 mismatches, 0 confident picks without an on-label option).
 - **Per-drug:** 100% evidence-consistent for six drugs; Zepbound 98% (the documented grader-cascade case).
 - **Top picks:** no top pick changed versus the scoring version of 7c. Once the +2 diagnosis nudge was in place, the MASLD trial bonus was never decisive.
+
+## Round 7d (2026-11-20): regression check after the interface update
+
+**What changed.** Interface only; no change to `scoreOption()`, the catalog, or `renderResults()` (verified by diffing those blocks against round 7c).
+- The in-app references sheet grew from 6 to 24 entries: ESSENCE, ATTAIN-1, ATTAIN-2, SOUL, STEP UP, STEP UP T2D, FDA approval letters for Foundayo and the Ozempic pill, Novo Nordisk releases for the Wegovy MASH approval and Wegovy HD, and the landmark trials SELECT, SUSTAIN-6, FLOW, SURMOUNT-OSA, SYNERGY-NASH, STEP 1, SURMOUNT-1 and SURPASS-2.
+- The "Disclaimer and references" link moved from the results screen to the intro screen, beside a new About sheet (developer and copyright).
+- The intro screen was compacted on short viewports so it does not scroll.
+
+**Method.** The unchanged round 7 scripts (`validation/round7/run_suites.py`, `independent_grader.py`, `regrade.py`) were run against the new `index.html` and, as a baseline, the round 7c file, on the same 500 profiles through the real UI with Playwright.
+
+**Results (strict FDA labeling).** Identical to round 7c. Rankings and the "no strong match" banner state matched in all 500 of 500 cases.
+
+| Suite | Exact | Evidence-consistent | Mismatches | No-on-label cases flagged | Correct behavior |
+|---|---|---|---|---|---|
+| 100-case | 64% | 67% | 0 | 33 of 33 | **100%** |
+| 50-case | 66% | 70% | 0 | 15 of 15 | **100%** |
+
+Per-drug (350 cases), recall / evidence-consistent: Wegovy 96/100%, Zepbound 84/98%, Wegovy (pill) 100/100%, Foundayo 100/100%, Ozempic 100/100%, Mounjaro 100/100%, Ozempic (pill) 100/100%.
+
+The single per-drug mismatch is the documented round 7c grader-cascade case (type 2 diabetes, diabetes goal, OSA + MASLD + CKD: the grader stops at OSA and expects Zepbound; the app ranks Ozempic, FDA-labeled for CKD in type 2 diabetes via FLOW).
+
+Results for every case: `validation/round7/results/round7d_*.csv` and `round7d.json`.
