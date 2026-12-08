@@ -313,3 +313,82 @@ Per-drug (350 cases), recall / evidence-consistent: Wegovy 96/100%, Zepbound 84/
 The single per-drug mismatch is the documented round 7c grader-cascade case (type 2 diabetes, diabetes goal, OSA + MASLD + CKD: the grader stops at OSA and expects Zepbound; the app ranks Ozempic, FDA-labeled for CKD in type 2 diabetes via FLOW).
 
 Results for every case: `validation/round7/results/round7d_*.csv` and `round7d.json`.
+
+## Catalog update: Ozempic pill 25 mg (2026-12-08)
+
+On 2026-12-02 the FDA approved a 25 mg strength of the Ozempic pill (oral semaglutide) for adults with type 2 diabetes. It is the highest tablet strength, added to the 1.5, 4 and 9 mg tablets, and US availability is expected in January 2027. The supporting trial is PIONEER PLUS (Aroda et al., Lancet 2023;402:693–704): 68 weeks, 1,606 adults with type 2 diabetes (A1c 8.0–10.5%, BMI ≥25) on one to three oral agents, comparing 14, 25 and 50 mg. At week 52 (primary, treatment-policy estimand), A1c fell 1.8 vs. 1.5 points with 25 vs. 14 mg (ETD −0.27, 95% CI −0.42 to −0.12) and weight fell 6.7 vs. 4.4 kg.
+
+**What changed.** Text only. The `ozempic-oral` description and dosing now list the 25 mg tablet with its PIONEER PLUS A1c and weight results, and PIONEER PLUS is reference 25 in the app and README. The Ozempic pill was already scored for type 2 diabetes and for cardiovascular risk reduction (SOUL), so no scoring flag changed. A new strength adds no indication.
+
+**Regression check.** `scoreOption()` is byte-identical to round 7d. Every possible intake (17,280 profiles: 3 goals × 5 BMI ranges × 3 diabetes answers × 3 delivery answers × 128 comorbidity sets) produced the same score and reason chips for all seven options in the old and new files. A Playwright run through the real UI (type 2 diabetes, oral) ranked the Ozempic pill first, showed the new dosing text and logged no console errors. The 100-, 50- and 350-case suites were not re-run, since no ranking can change.
+
+## Round 8 (2026-12-08): re-validation after the Ozempic pill 25 mg update, plus an exhaustive sweep
+
+**Method.**
+- The unchanged round 7 scripts (`validation/round7/run_suites.py`, `independent_grader.py`, `regrade.py`) were run on the current `index.html` through the real UI with Playwright: the same 100-case, 50-case and 350-case per-drug profiles as rounds 7–7d.
+- New in this round, `validation/exhaustive/` grades every possible intake (17,280 = 3 goals × 5 BMI ranges × 3 diabetes answers × 3 delivery answers × 128 comorbidity sets) with the same round 7 grader. `app_rank.js` loads `CATALOG` and `scoreOption()` unchanged from `index.html` and applies `renderResults()`'s ranking rule, and `grade_all.py` grades the results. `grade_all.py` also audits every reason chip on every card shown against the label conditions.
+
+**Results: sampled suites (strict FDA labeling).** Identical to round 7d. Rankings and banner state matched in all 500 cases.
+
+| Suite | Exact | Evidence-consistent | Mismatches | No-on-label cases flagged | Correct behavior |
+|---|---|---|---|---|---|
+| 100-case | 64% | 67% | 0 | 33 of 33 | **100%** |
+| 50-case | 66% | 70% | 0 | 15 of 15 | **100%** |
+
+Per-drug recall / evidence-consistent: Wegovy 96/100%, Zepbound 84/98%, Wegovy (pill) 100/100%, Foundayo 100/100%, Ozempic 100/100%, Mounjaro 100/100%, Ozempic (pill) 100/100%. The one mismatch is the documented grader-cascade case.
+
+**Results: exhaustive sweep (17,280 intakes).**
+
+| Bucket | Intakes |
+|---|---|
+| Exact | 13,856 (80.2%) |
+| Acceptable | 896 (5.2%) |
+| No on-label option, banner shown | 2,432 (14.1%) |
+| No on-label option, confident pick | **0** |
+| On-label option exists, banner shown | **0** |
+| Mismatch | 96 (0.6%) |
+| **Correct behavior** | **99.4%** |
+
+- **All 96 mismatches have one shape, and the grader is the limiting factor.** Each is type 2 diabetes + diabetes goal + OSA + CKD at BMI ≥30 (injection or no preference). The grader stops at OSA and expects Zepbound. The app ranks Ozempic, which is FDA-labeled for CKD in type 2 diabetes (FLOW) and matches the stated diabetes goal. This is the same limitation as round 2 #45 and the round 7c per-drug case, at full-space scale.
+- **No card is ever shown for an option that is off-label for the patient.** 2,144 alternate cards are in the other delivery form than requested (e.g. an injection under "Also consider" for a pill preference); none is ever the top pick.
+- **Reason-chip audit: one real defect (832 intakes).** Zepbound's sleep-apnea bonus (+3) and its chip "Also approved for moderate-to-severe sleep apnea" are applied at BMI 25–29.9. The Zepbound OSA indication is for adults with obesity. Round 7b gated the OSA *eligibility* route on BMI ≥30, but not the scoring bonus or chip. In these cases Zepbound is still on-label through its weight-management indication, so no pick is off-label, but the chip makes a claim the label does not support and the +3 can lift Zepbound above Wegovy.
+- **BMI bucket exposure.** 2,366 confident weight-management top picks rest on the 25–29.9 bucket counted as eligible with a weight-related condition. The labels require BMI ≥27 in that case, so a BMI 25–26.9 patient can receive a confident pick that is off-label. The app cannot tell these apart without a finer BMI input.
+
+Files: `validation/round7/results/round8_*.csv`, `round8.json`; `validation/exhaustive/app_rank.js`, `grade_all.py`.
+
+## Round 9 (2026-12-08): fixes from the round 8 sweep
+
+**Changes to the app** (`scoreOption()` and the intake; the catalog is unchanged)
+1. **Sleep-apnea bonus gated on obesity.** Zepbound's OSA bonus (+3) and its chip "Also approved for moderate-to-severe sleep apnea" now require BMI 30–34.9, 35+, or "not yet calculated", the same condition already used by the OSA eligibility route. Before, they applied at BMI 25–29.9.
+2. **BMI 25–29.9 split at the label's 27 cutoff.** The BMI screen now offers 25–26.9 ("below the weight-management threshold") and 27–29.9. 27–29.9 qualifies for weight management only with hypertension, dyslipidemia, OSA, ASCVD or type 2 diabetes. 25–26.9 never qualifies. Confirmed MASH F2–F3 still makes Wegovy on-label at any BMI.
+3. **Other-form alternates are tagged.** A card in a different form than the stated preference now reads "…, not the preferred form" (e.g. "semaglutide, weekly injection, not the preferred form"). Cards in the preferred form still read "as preferred"; with "No preference" there is no tag.
+4. **Stale code comments corrected.** These cover the +2 diagnosis nudge, "Rybelsus" → "Ozempic pill", the MASLD note now living on the comorbidity screen, the type 2-only diabetes gate, and Foundayo in the BMI-gate comment.
+
+**Changes to validation**
+- `validation/round9/` holds copies of the round 7 scripts with two changes; the round 7 scripts are unchanged.
+  - `independent_grader.py`: BMI 27–29.9 replaces the 25–29.9 rule. In the OSA branch, Ozempic is acceptable when CKD and type 2 diabetes co-occur (FLOW), fixing the documented cascade limitation (round 2 #45, round 7c, round 8's 96 cases).
+  - `run_suites.py`: a profile drawn at 25–29.9 is split last into 25–26.9 (40%, its share of the range) or 27–29.9. The 100-case suite keeps every other field. The 50-case and per-drug suites use a shared random stream, so later profiles are resampled and those numbers are not directly comparable to round 8.
+- `validation/exhaustive/` now enumerates 20,736 intakes (6 BMI options) and grades with the round 9 grader.
+
+**Results (strict FDA labeling)**
+
+| | Round 8 | Round 9 |
+|---|---|---|
+| Exhaustive: intakes | 17,280 | 20,736 |
+| Exhaustive: correct behavior | 99.4% | **100%** |
+| Exhaustive: mismatches | 96 | **0** |
+| Exhaustive: confident pick with no on-label option | 0 | **0** |
+| Exhaustive: reason-chip claim errors | 832 | **0** |
+| Exhaustive: off-label cards shown | 0 | **0** |
+| 100-case: exact / evidence-consistent / correct behavior | 64 / 67 / 100% | 62 / 65 / **100%** |
+| 50-case: exact / evidence-consistent / correct behavior | 66 / 70 / 100% | 74 / 76 / **100%** |
+| Per-drug evidence-consistent | 100% six drugs, Zepbound 98% | **100% all seven** |
+| Per-drug recall (Wegovy / Zepbound; others 100%) | 96 / 84% | 90 / 80% |
+
+- **100-case.** The 2-point drop in exact is the intended effect of fix 2. Cases #5 and #75 drew BMI 25–26.9 with prediabetes and now correctly show the "no strong match" banner instead of a Wegovy pick.
+- **Per-drug recall.** Ranking the round 9 per-drug profiles with the round 8 app shows that only 2 of 350 top picks changed because of the fixes, both from fix 1: BMI 27–29.9 + type 2 diabetes + OSA, where Zepbound no longer gets the obesity-only OSA bonus and Wegovy or Mounjaro ranks first (graded acceptable). The rest of the recall change comes from resampled profiles. Every remaining non-exact per-drug case has type 2 diabetes and is graded acceptable, in the documented patterns: SURMOUNT-5 applied by the grader but not by the app in T2D; Mounjaro for an OSA or weight goal (same molecule as Zepbound); Ozempic over Wegovy in T2D + ASCVD (diagnosis first).
+- **Other-form alternates.** 2,432 exhaustive intakes show one, now tagged; none is ever the top pick. UI top picks matched the in-process ranking in all 350 per-drug cases. No console errors.
+
+Files: `validation/round9/results/round9_*.csv`, `round9.json`; `validation/exhaustive/all9.json` is regenerated by `app_rank.js`.
+
+**Intake follow-up.** Choosing the goal "Both weight loss and diabetes" now preselects "Yes, type 2 diabetes" on the diabetes screen. The clinician can still change it, and the type 2 diagnosis note appears if they pick "No" or "Prediabetes". Scoring is unchanged. The test suites click the diabetes answer explicitly, so a full re-run through the UI reproduced round 9 exactly: identical rankings, banner state and grades in all 500 cases.

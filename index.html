@@ -991,8 +991,12 @@
                 <span class="option-text"><span class="option-title">Under 25</span></span>
                 <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
               </button>
-              <button type="button" class="option-card option-card-compact" data-value="25-29" role="radio" aria-checked="false">
-                <span class="option-text"><span class="option-title">25&ndash;29.9</span><span class="option-desc">Overweight</span></span>
+              <button type="button" class="option-card option-card-compact" data-value="25-26" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">25&ndash;26.9</span><span class="option-desc">Overweight, below the weight-management threshold</span></span>
+                <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </button>
+              <button type="button" class="option-card option-card-compact" data-value="27-29" role="radio" aria-checked="false">
+                <span class="option-text"><span class="option-title">27&ndash;29.9</span><span class="option-desc">Overweight</span></span>
                 <span class="option-indicator" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
               </button>
               <button type="button" class="option-card option-card-compact" data-value="30-34" role="radio" aria-checked="false">
@@ -1213,6 +1217,7 @@
             <li>Wilding JPH, Batterham RL, Calanna S, Davies M, Van Gaal LF, Lingvay I, et al; for the STEP 1 Study Group. Once-weekly semaglutide in adults with overweight or obesity. N Engl J Med. 2021;384(11):989&ndash;1002. doi:<a href="https://doi.org/10.1056/NEJMoa2032183" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2032183</a></li>
             <li>Jastreboff AM, Aronne LJ, Ahmad NN, Wharton S, Connery L, Alves B, et al; for the SURMOUNT-1 Investigators. Tirzepatide once weekly for the treatment of obesity. N Engl J Med. 2022;387(3):205&ndash;16. doi:<a href="https://doi.org/10.1056/NEJMoa2206038" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2206038</a></li>
             <li>Fr&iacute;as JP, Davies MJ, Rosenstock J, P&eacute;rez Manghi FC, Fern&aacute;ndez Land&oacute; L, Bergman BK, et al; for the SURPASS-2 Investigators. Tirzepatide versus semaglutide once weekly in patients with type 2 diabetes. N Engl J Med. 2021;385(6):503&ndash;15. doi:<a href="https://doi.org/10.1056/NEJMoa2107519" target="_blank" rel="noopener noreferrer">10.1056/NEJMoa2107519</a></li>
+            <li>Aroda VR, Aberle J, Bardtrum L, Christiansen E, Knop FK, Gabery S, et al. Efficacy and safety of once-daily oral semaglutide 25 mg and 50 mg compared with 14 mg in adults with type 2 diabetes (PIONEER PLUS): a multicentre, randomised, phase 3b trial. Lancet. 2023;402(10403):693&ndash;704. doi:<a href="https://doi.org/10.1016/S0140-6736(23)01127-3" target="_blank" rel="noopener noreferrer">10.1016/S0140-6736(23)01127-3</a></li>
           </ol>
         </div>
       </div>
@@ -1450,6 +1455,12 @@
         Array.prototype.forEach.call(group.querySelectorAll(".option-card"), function (c) {
           c.setAttribute("aria-checked", c === card ? "true" : "false");
         });
+        // A goal of both weight loss and diabetes implies a type 2 diagnosis:
+        // preselect it on the diabetes screen (still editable there).
+        if (field === "goal" && value === "both") {
+          answers.diabetesStatus = "type2";
+          syncAllSelections();
+        }
       }
       updateContinueState(group.closest(".screen"));
       updateDmNote();
@@ -1471,7 +1482,7 @@
   /* ---------------- Review screen ---------------- */
 
   var GOAL_LABEL = { "weight-loss": "Weight loss", "diabetes": "Type 2 diabetes management", "both": "Both weight loss and diabetes" };
-  var BMI_LABEL = { "under25": "Under 25", "25-29": "25–29.9 (overweight)", "30-34": "30–34.9 (obesity class I)", "35plus": "35 and above (obesity class II+)", "unsure": "Not yet calculated" };
+  var BMI_LABEL = { "under25": "Under 25", "25-26": "25–26.9 (overweight)", "27-29": "27–29.9 (overweight)", "30-34": "30–34.9 (obesity class I)", "35plus": "35 and above (obesity class II+)", "unsure": "Not yet calculated" };
   var DIABETES_LABEL = { "none": "No", "prediabetes": "Prediabetes", "type2": "Yes, type 2 diabetes" };
   var DELIVERY_LABEL = { "injection": "Weekly injection", "oral": "Daily pill", "either": "No preference" };
   var COMORBID_LABEL = { "cardiovascular": "ASCVD", "bp": "Hypertension", "cholesterol": "Hyperlipidemia", "sleep-apnea": "Obstructive sleep apnea", "fatty-liver": "MASLD", "mash": "MASH with F2–F3 fibrosis", "ckd": "Chronic kidney disease", "none": "None of these" };
@@ -1595,8 +1606,8 @@
       ckdBenefit: false,
       liverBenefit: false,
       rankedTopA1c: false,
-      desc: "A once-daily pill (the updated formulation of oral semaglutide, formerly sold as Rybelsus) approved for type 2 diabetes, and to help lower cardiovascular risk in adults with type 2 diabetes who are at high risk for cardiovascular events.",
-      dosing: "Starts at 1.5 mg daily for 30 days (dose-escalation only, not effective for glycemic control), then 4 mg daily; on day 61 or later may increase to 9 mg daily if additional glycemic control is needed. Not interchangeable mg-for-mg with the older Rybelsus 3/7/14 mg tablets. Taken on an empty stomach with no more than 4 oz of water, at least 30 minutes before food, other medications, or drink.",
+      desc: "A once-daily pill (the updated formulation of oral semaglutide, formerly sold as Rybelsus) approved for type 2 diabetes, and to help lower cardiovascular risk in adults with type 2 diabetes who are at high risk for cardiovascular events. Available as 1.5, 4, 9 and 25 mg tablets (25 mg approved December 2026, based on PIONEER PLUS).",
+      dosing: "Starts at 1.5 mg daily for 30 days (dose-escalation only, not effective for glycemic control), then 4 mg daily; on day 61 or later may increase to 9 mg daily if additional glycemic control is needed. A 25 mg daily tablet (approved December 2026; US availability expected January 2027) is the highest strength, for patients who need further glycemic control. In PIONEER PLUS (adults with A1c 8.0–10.5% on one to three oral agents), 25 mg lowered A1c by 1.8 vs. 1.5 points with 14 mg at week 52, and weight by 6.7 vs. 4.4 kg, with more gastrointestinal side effects. Confirm the step-up interval to 25 mg in current labeling. Not interchangeable mg-for-mg with the older Rybelsus 3/7/14 mg tablets. Taken on an empty stomach with no more than 4 oz of water, at least 30 minutes before food, other medications, or drink.",
       sideEffects: ["Nausea, vomiting, diarrhea, constipation", "Decreased appetite", "Abdominal pain"],
       notFor: ["Personal or family history of medullary thyroid carcinoma or MEN 2", "Known hypersensitivity to semaglutide", "Pregnancy", "History of pancreatitis (use caution)"]
     },
@@ -1694,7 +1705,7 @@
     }
     // Round 7: when the goal is "both" and type 2 diabetes is confirmed, the
     // diagnosis outranks the weight goal (CV and A1c evidence for the diabetes
-    // options was established in T2D). +1 resolves the both/T2D ties that
+    // options was established in T2D). +2 resolves the both/T2D ties that
     // were otherwise broken by catalog order.
     if (opt.category === "diabetes" && a.goal === "both" && a.diabetesStatus === "type2") {
       score += 2;
@@ -1722,7 +1733,7 @@
     // and leave the tie unresolved.)
     //
     // Exception: when goal is "both" AND the patient has a confirmed type 2
-    // diagnosis, Rybelsus should win that tie instead -- an actual
+    // diagnosis, the Ozempic pill should win that tie instead -- an actual
     // diagnosis is stronger evidence than a stated goal alone, and this
     // matches how a prediabetes-only case (no confirmed diagnosis) and a
     // confirmed-type-2 case genuinely call for different answers here.
@@ -1735,11 +1746,11 @@
 
     if (opt.category === "weight-loss" && (a.goal === "weight-loss" || a.goal === "both")) {
       if (a.bmiRange === "30-34" || a.bmiRange === "35plus") score += 2;
-      if (a.bmiRange === "25-29" && a.comorbidities.length && a.comorbidities[0] !== "none") score += 1;
+      if (a.bmiRange === "27-29" && a.comorbidities.length && a.comorbidities[0] !== "none") score += 1;
     }
 
     // The cardiovascular-risk-reduction evidence for the diabetes-category
-    // options (Ozempic's SUSTAIN-6, Rybelsus's SOUL trial, Mounjaro's
+    // options (Ozempic's SUSTAIN-6, the Ozempic pill's SOUL trial, Mounjaro's
     // SURPASS-CVOT trial) was established in people with type 2 diabetes
     // specifically (SURPASS-CVOT enrolled type 2 diabetes with established
     // ASCVD, comparing tirzepatide to dulaglutide -- noninferior for the
@@ -1765,7 +1776,7 @@
     // labels do specifically require established disease.
     //
     // Not every cvBenefit option's evidence is the same strength: SELECT
-    // (Wegovy), SUSTAIN-6 (Ozempic), and SOUL (Rybelsus) are all
+    // (Wegovy), SUSTAIN-6 (Ozempic), and SOUL (Ozempic pill) are all
     // placebo-controlled trials that reached statistical superiority.
     // SURPASS-CVOT (Mounjaro) was a noninferiority-to-dulaglutide trial that
     // did NOT reach its prespecified superiority threshold (P=0.09) --
@@ -1782,7 +1793,10 @@
         reasons.push("Also shown to help lower cardiovascular risk in adults with ASCVD");
       }
     }
-    if (a.comorbidities.indexOf("sleep-apnea") > -1 && opt.sleepApneaBenefit) {
+    // Zepbound's OSA label is for adults with obesity (BMI >=30); "not yet
+    // calculated" is not ruled out, matching the eligibility gate below.
+    if (a.comorbidities.indexOf("sleep-apnea") > -1 && opt.sleepApneaBenefit &&
+        (a.bmiRange === "30-34" || a.bmiRange === "35plus" || a.bmiRange === "unsure")) {
       score += 3;
       reasons.push("Also approved for moderate-to-severe sleep apnea");
     }
@@ -1796,7 +1810,7 @@
     // (ESSENCE, accelerated) is for confirmed noncirrhotic MASH with F2-F3
     // fibrosis only -- that earns the approval-level bonus. Round 7c (option 2):
     // MASLD without confirmed MASH is not an indication for any GLP-1, so it
-    // does not score at all; the results screen prompts a fibrosis check instead.
+    // does not score at all; the comorbidity screen prompts a fibrosis check instead.
     var hasMash = a.comorbidities.indexOf("mash") > -1;
     if (hasMash && opt.liverApproved) {
       score += 3;
@@ -1832,16 +1846,15 @@
     // on injections vs. pills.
     //
     // On top of that, the weight-management indication itself is BMI-gated:
-    // FDA labeling for Wegovy/Zepbound/Wegovy (pill) requires BMI >=30, or
+    // FDA labeling for Wegovy/Zepbound/Wegovy (pill)/Foundayo requires BMI >=30, or
     // BMI >=27 plus at least one weight-related comorbidity -- not simply a
     // patient's stated wish to lose weight. A patient whose BMI is under 25
     // isn't a candidate for these drugs on-label no matter what else is
     // true, so weight-loss-category options are excluded outright in that
     // case. BMI is collected as a bucket rather than an exact number, and
-    // the "25-29.9" bucket straddles the 27 cutoff, so it's treated as
-    // meeting the threshold only when a comorbidity (or a type 2 diabetes
-    // diagnosis) is also present -- the same proxy already used for its
-    // scoring bonus above. "BMI not yet calculated" can't be ruled in or
+    // the 25-29.9 range is split at the label's 27 cutoff: 27-29.9 meets the
+    // threshold only when a weight-related comorbidity (or a type 2 diabetes
+    // diagnosis) is also present, and 25-26.9 never does. "BMI not yet calculated" can't be ruled in or
     // out, so it isn't gated.
     if (opt.category === "weight-loss") {
       // Round 7: only the conditions the weight-management labels name
@@ -1853,7 +1866,7 @@
       var obeseOrUnknown = a.bmiRange === "30-34" || a.bmiRange === "35plus" || a.bmiRange === "unsure";
       var weightMgmtBmiQualifies =
         a.bmiRange === "30-34" || a.bmiRange === "35plus" || a.bmiRange === "unsure" ||
-        (a.bmiRange === "25-29" && hasWeightRelatedComorbidity);
+        (a.bmiRange === "27-29" && hasWeightRelatedComorbidity);
       var weightLossIndicated =
         weightMgmtBmiQualifies && (
           a.goal === "weight-loss" || a.goal === "both" ||
@@ -1881,11 +1894,9 @@
       }
     }
 
-    // Symmetrically, a diabetes-category option needs an actual rationale —
-    // a stated diabetes goal, or a diabetes/prediabetes diagnosis — not just
-    // a matching delivery preference. Otherwise someone with no diabetes and
-    // a pure weight-loss goal could see a diabetes-only drug surface purely
-    // because they picked "no preference" on delivery.
+    // Symmetrically, a diabetes-category option needs a confirmed type 2
+    // diabetes diagnosis, not just a matching delivery preference or a stated
+    // diabetes goal.
     if (opt.category === "diabetes") {
       // Round 7: FDA labels for Ozempic, Mounjaro and the Ozempic pill are for
       // type 2 diabetes only. No GLP-1 is labeled for prediabetes, and a stated
@@ -1938,6 +1949,10 @@
         .concat(rs.filter(function (r) { return r.indexOf("Matches your") === 0; }));
     }
     function prefers(opt) { return answers.delivery === opt.form; }
+    function formNote(opt) {
+      if (prefers(opt)) return ", as preferred";
+      return answers.delivery === "either" ? "" : ", not the preferred form";
+    }
     function chips(reasons, limit) {
       var rs = ordered(reasons).filter(function (r) { return r.indexOf("Matches your") !== 0; });
       if (!rs.length) rs = ordered(reasons);
@@ -1956,7 +1971,7 @@
       hero.innerHTML =
         '<div class="hero-top">' +
           '<span class="result-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Best match</span>' +
-          '<span class="result-form"><svg class="icon" aria-hidden="true"><use href="#' + iconFor(top.opt.form) + '"/></svg>' + formLabel(top.opt.form) + (prefers(top.opt) ? ', as preferred' : '') + '</span>' +
+          '<span class="result-form"><svg class="icon" aria-hidden="true"><use href="#' + iconFor(top.opt.form) + '"/></svg>' + formLabel(top.opt.form) + formNote(top.opt) + '</span>' +
         '</div>' +
         '<h2 class="result-name">' + top.opt.brand + '</h2>' +
         '<p class="result-generic">' + top.opt.generic + '</p>' +
@@ -1989,7 +2004,7 @@
           '<button type="button" class="result-learn alt-row" data-drug-id="' + opt.id + '" aria-haspopup="dialog">' +
             '<span class="alt-main">' +
               '<span class="alt-head"><span class="result-name">' + opt.brand + '</span>' + strength + '</span>' +
-              '<span class="result-generic">' + opt.generic + ', ' + formLabel(opt.form).toLowerCase() + (prefers(opt) ? ', as preferred' : '') + '</span>' +
+              '<span class="result-generic">' + opt.generic + ', ' + formLabel(opt.form).toLowerCase() + formNote(opt) + '</span>' +
               '<ul class="result-reasons">' + chips(item.reasons, 1) + '</ul>' +
             '</span>' +
             '<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>' +

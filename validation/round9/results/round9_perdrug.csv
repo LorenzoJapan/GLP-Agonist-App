@@ -1,0 +1,351 @@
+case,target,goal,bmi,dm,delivery,comorbidities,branch,grader_primary,grader_acceptable,app_top,app_ranked,app_fallback,result
+1,Wegovy,both,27-29,none,injection,mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+2,Wegovy,weight-loss,unsure,type2,injection,mash,MASH,Wegovy,Mounjaro|Ozempic|Wegovy|Zepbound,Wegovy,Wegovy|Zepbound|Mounjaro,False,exact
+3,Wegovy,both,27-29,none,injection,cardiovascular+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+4,Wegovy,diabetes,under25,prediabetes,injection,mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+5,Wegovy,diabetes,unsure,none,injection,cardiovascular+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+6,Wegovy,weight-loss,35plus,none,injection,cardiovascular,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+7,Wegovy,both,unsure,none,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+8,Wegovy,diabetes,unsure,prediabetes,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+9,Wegovy,weight-loss,30-34,none,either,cardiovascular+sleep-apnea+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+10,Wegovy,both,under25,none,injection,fatty-liver+mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+11,Wegovy,both,35plus,none,injection,cardiovascular,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+12,Wegovy,weight-loss,unsure,type2,either,cardiovascular+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Wegovy,Wegovy|Ozempic|Mounjaro,False,exact
+13,Wegovy,weight-loss,unsure,prediabetes,injection,cardiovascular+bp,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+14,Wegovy,both,35plus,none,either,cardiovascular+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+15,Wegovy,weight-loss,under25,type2,injection,cardiovascular+sleep-apnea+fatty-liver+mash,ASCVD,Wegovy,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,acceptable
+16,Wegovy,both,30-34,prediabetes,injection,cardiovascular+bp,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+17,Wegovy,both,under25,prediabetes,either,cholesterol+fatty-liver+mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+18,Wegovy,weight-loss,35plus,none,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+19,Wegovy,weight-loss,35plus,prediabetes,injection,mash,MASH,Wegovy,Wegovy|Zepbound,Wegovy,Wegovy|Zepbound,False,exact
+20,Wegovy,both,unsure,none,either,cardiovascular+sleep-apnea,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+21,Wegovy,diabetes,35plus,prediabetes,either,cardiovascular+mash,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+22,Wegovy,diabetes,30-34,none,injection,cardiovascular+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+23,Wegovy,both,27-29,prediabetes,either,cardiovascular+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+24,Wegovy,diabetes,under25,none,either,sleep-apnea+mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+25,Wegovy,weight-loss,30-34,none,either,cardiovascular+sleep-apnea+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+26,Wegovy,weight-loss,under25,type2,injection,mash,MASH,Wegovy,Mounjaro|Ozempic|Wegovy,Mounjaro,Mounjaro|Wegovy|Ozempic,False,acceptable
+27,Wegovy,both,35plus,none,injection,cardiovascular+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+28,Wegovy,both,unsure,prediabetes,injection,cardiovascular+ckd,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+29,Wegovy,diabetes,27-29,none,either,cardiovascular+cholesterol+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+30,Wegovy,diabetes,35plus,none,either,cardiovascular+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+31,Wegovy,diabetes,27-29,none,injection,cardiovascular,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+32,Wegovy,both,under25,prediabetes,injection,bp+ckd+mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+33,Wegovy,weight-loss,unsure,none,either,cardiovascular+fatty-liver+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+34,Wegovy,diabetes,25-26,type2,either,fatty-liver+mash,MASH,Wegovy,Mounjaro|Ozempic|Ozempic (pill)|Wegovy,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,acceptable
+35,Wegovy,weight-loss,27-29,type2,injection,cardiovascular+bp+fatty-liver,ASCVD,Wegovy,Mounjaro|Ozempic|Wegovy,Wegovy,Wegovy|Ozempic|Mounjaro,False,exact
+36,Wegovy,weight-loss,under25,none,either,cardiovascular+ckd+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+37,Wegovy,both,27-29,prediabetes,injection,cardiovascular+bp,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+38,Wegovy,both,27-29,none,either,cardiovascular+cholesterol,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+39,Wegovy,both,35plus,none,either,fatty-liver+mash,MASH,Wegovy,Wegovy|Zepbound,Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+40,Wegovy,diabetes,25-26,prediabetes,either,sleep-apnea+mash,MASH,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+41,Wegovy,diabetes,35plus,prediabetes,injection,cardiovascular+cholesterol+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy,False,exact
+42,Wegovy,diabetes,unsure,prediabetes,either,cardiovascular+sleep-apnea,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+43,Wegovy,diabetes,30-34,none,either,cardiovascular+bp+fatty-liver+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+44,Wegovy,both,30-34,none,either,cardiovascular+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+45,Wegovy,diabetes,35plus,prediabetes,injection,cardiovascular+bp+cholesterol+sleep-apnea+ckd,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+46,Wegovy,diabetes,35plus,prediabetes,either,cardiovascular+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+47,Wegovy,weight-loss,27-29,type2,either,cardiovascular+ckd,ASCVD,Wegovy|Wegovy (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Wegovy|Wegovy (pill),False,acceptable
+48,Wegovy,both,unsure,none,injection,cardiovascular+bp+cholesterol+mash,ASCVD,Wegovy,Wegovy,Wegovy,Wegovy|Zepbound,False,exact
+49,Wegovy,weight-loss,27-29,type2,injection,cardiovascular+fatty-liver,ASCVD,Wegovy,Mounjaro|Ozempic|Wegovy,Wegovy,Wegovy|Ozempic|Mounjaro,False,exact
+50,Wegovy,weight-loss,35plus,type2,injection,cardiovascular+ckd,ASCVD,Wegovy,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Wegovy|Mounjaro,False,acceptable
+51,Zepbound,weight-loss,unsure,none,either,sleep-apnea,OSA,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+52,Zepbound,both,unsure,none,either,sleep-apnea,OSA,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+53,Zepbound,both,27-29,type2,injection,sleep-apnea+mash,OSA,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Wegovy|Ozempic,False,acceptable
+54,Zepbound,weight-loss,unsure,none,either,none,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+55,Zepbound,diabetes,unsure,type2,injection,bp+sleep-apnea,OSA,Zepbound,Mounjaro|Zepbound,Mounjaro,Mounjaro|Ozempic|Zepbound,False,acceptable
+56,Zepbound,weight-loss,30-34,type2,either,cholesterol,weight,Zepbound,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Wegovy,Wegovy|Zepbound|Wegovy (pill),False,acceptable
+57,Zepbound,both,27-29,type2,injection,sleep-apnea,OSA,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,acceptable
+58,Zepbound,weight-loss,35plus,prediabetes,injection,cholesterol+sleep-apnea,OSA,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+59,Zepbound,weight-loss,30-34,none,injection,fatty-liver+ckd,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+60,Zepbound,weight-loss,unsure,type2,injection,none,weight,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Wegovy|Zepbound,False,acceptable
+61,Zepbound,both,30-34,none,injection,fatty-liver,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+62,Zepbound,weight-loss,unsure,prediabetes,either,ckd,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+63,Zepbound,weight-loss,unsure,none,injection,bp,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+64,Zepbound,diabetes,30-34,none,either,cholesterol+sleep-apnea,OSA,Zepbound,Zepbound,Zepbound,Zepbound,False,exact
+65,Zepbound,both,unsure,none,injection,none,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+66,Zepbound,both,27-29,prediabetes,injection,bp,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+67,Zepbound,weight-loss,27-29,prediabetes,injection,sleep-apnea+fatty-liver,OSA,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+68,Zepbound,both,30-34,none,injection,fatty-liver,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+69,Zepbound,both,30-34,prediabetes,either,none,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+70,Zepbound,both,30-34,none,either,sleep-apnea+ckd,OSA,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+71,Zepbound,both,30-34,none,either,none,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+72,Zepbound,weight-loss,unsure,type2,either,sleep-apnea+fatty-liver,OSA,Zepbound,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Mounjaro|Wegovy,False,exact
+73,Zepbound,weight-loss,35plus,type2,injection,sleep-apnea,OSA,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Zepbound,Zepbound|Wegovy|Mounjaro,False,exact
+74,Zepbound,weight-loss,unsure,prediabetes,injection,sleep-apnea,OSA,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+75,Zepbound,weight-loss,30-34,type2,injection,bp+cholesterol,weight,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Wegovy,Wegovy|Zepbound|Mounjaro,False,acceptable
+76,Zepbound,both,30-34,type2,either,cholesterol+sleep-apnea,OSA,Zepbound,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Mounjaro|Ozempic,False,exact
+77,Zepbound,both,35plus,prediabetes,either,cholesterol,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+78,Zepbound,diabetes,unsure,none,injection,bp+cholesterol+sleep-apnea+ckd,OSA,Zepbound,Zepbound,Zepbound,Zepbound,False,exact
+79,Zepbound,weight-loss,unsure,prediabetes,either,cholesterol,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+80,Zepbound,weight-loss,27-29,type2,injection,bp+cholesterol+sleep-apnea,OSA,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Wegovy,Wegovy|Zepbound|Mounjaro,False,acceptable
+81,Zepbound,both,unsure,none,either,cholesterol,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+82,Zepbound,both,30-34,prediabetes,either,cholesterol+fatty-liver,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+83,Zepbound,both,30-34,prediabetes,injection,none,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+84,Zepbound,weight-loss,35plus,type2,injection,sleep-apnea,OSA,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Zepbound,Zepbound|Wegovy|Mounjaro,False,exact
+85,Zepbound,weight-loss,unsure,type2,either,bp+sleep-apnea,OSA,Zepbound,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Mounjaro|Wegovy,False,exact
+86,Zepbound,diabetes,unsure,prediabetes,injection,sleep-apnea+fatty-liver,OSA,Zepbound,Zepbound,Zepbound,Zepbound,False,exact
+87,Zepbound,both,unsure,none,injection,bp+cholesterol+sleep-apnea,OSA,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+88,Zepbound,both,35plus,none,injection,bp+fatty-liver,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+89,Zepbound,weight-loss,35plus,prediabetes,either,ckd,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+90,Zepbound,weight-loss,unsure,type2,injection,bp,weight,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Wegovy|Zepbound,False,acceptable
+91,Zepbound,both,unsure,none,injection,cholesterol,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+92,Zepbound,weight-loss,27-29,type2,either,none,weight,Zepbound,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Wegovy|Zepbound,False,acceptable
+93,Zepbound,weight-loss,35plus,prediabetes,either,cholesterol,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+94,Zepbound,both,30-34,none,either,none,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+95,Zepbound,weight-loss,unsure,prediabetes,either,none,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+96,Zepbound,weight-loss,30-34,type2,injection,cholesterol,weight,Zepbound,Mounjaro|Ozempic|Wegovy|Zepbound,Wegovy,Wegovy|Zepbound|Mounjaro,False,acceptable
+97,Zepbound,weight-loss,35plus,none,injection,sleep-apnea,OSA,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+98,Zepbound,weight-loss,35plus,none,injection,bp,weight,Zepbound,Wegovy|Zepbound,Zepbound,Zepbound|Wegovy,False,exact
+99,Zepbound,both,30-34,prediabetes,either,cholesterol,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+100,Zepbound,weight-loss,35plus,prediabetes,either,cholesterol,weight,Zepbound,Foundayo|Wegovy|Wegovy (pill)|Zepbound,Zepbound,Zepbound|Wegovy|Wegovy (pill),False,exact
+101,Wegovy (pill),weight-loss,unsure,type2,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+102,Wegovy (pill),both,unsure,prediabetes,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+103,Wegovy (pill),weight-loss,30-34,none,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+104,Wegovy (pill),weight-loss,35plus,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+105,Wegovy (pill),weight-loss,unsure,none,oral,cardiovascular+sleep-apnea+fatty-liver,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+106,Wegovy (pill),both,35plus,prediabetes,oral,cardiovascular+cholesterol+mash,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Wegovy,False,exact
+107,Wegovy (pill),weight-loss,30-34,none,either,cardiovascular+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+108,Wegovy (pill),weight-loss,35plus,none,either,cardiovascular+sleep-apnea,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+109,Wegovy (pill),both,27-29,none,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+110,Wegovy (pill),both,30-34,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+111,Wegovy (pill),diabetes,27-29,none,oral,cardiovascular+bp,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill),False,exact
+112,Wegovy (pill),weight-loss,30-34,prediabetes,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+113,Wegovy (pill),weight-loss,30-34,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+114,Wegovy (pill),both,unsure,prediabetes,oral,bp+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+115,Wegovy (pill),weight-loss,unsure,prediabetes,oral,bp+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+116,Wegovy (pill),weight-loss,35plus,type2,oral,sleep-apnea+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+117,Wegovy (pill),weight-loss,35plus,none,either,cardiovascular+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+118,Wegovy (pill),weight-loss,30-34,prediabetes,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+119,Wegovy (pill),weight-loss,35plus,none,oral,cholesterol+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+120,Wegovy (pill),weight-loss,35plus,prediabetes,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+121,Wegovy (pill),weight-loss,35plus,prediabetes,oral,bp+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+122,Wegovy (pill),both,30-34,none,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+123,Wegovy (pill),diabetes,30-34,none,either,cardiovascular+bp+cholesterol,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+124,Wegovy (pill),weight-loss,35plus,none,oral,fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+125,Wegovy (pill),weight-loss,27-29,none,oral,cholesterol+sleep-apnea+mash,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+126,Wegovy (pill),both,27-29,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+127,Wegovy (pill),weight-loss,30-34,prediabetes,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+128,Wegovy (pill),both,35plus,none,either,cardiovascular+sleep-apnea+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Zepbound|Wegovy (pill),False,exact
+129,Wegovy (pill),weight-loss,30-34,prediabetes,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+130,Wegovy (pill),diabetes,27-29,prediabetes,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill),False,exact
+131,Wegovy (pill),weight-loss,30-34,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+132,Wegovy (pill),weight-loss,unsure,type2,oral,cardiovascular+bp+ckd,ASCVD,Wegovy (pill),Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Ozempic (pill)|Foundayo,False,exact
+133,Wegovy (pill),weight-loss,unsure,prediabetes,either,cardiovascular+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+134,Wegovy (pill),both,unsure,none,oral,cholesterol+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+135,Wegovy (pill),both,unsure,prediabetes,oral,fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+136,Wegovy (pill),both,35plus,prediabetes,oral,cardiovascular+bp,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Wegovy,False,exact
+137,Wegovy (pill),weight-loss,30-34,none,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+138,Wegovy (pill),both,unsure,none,oral,sleep-apnea+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+139,Wegovy (pill),both,27-29,prediabetes,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+140,Wegovy (pill),diabetes,27-29,prediabetes,oral,cardiovascular+cholesterol+sleep-apnea+ckd,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill),False,exact
+141,Wegovy (pill),weight-loss,30-34,prediabetes,either,cardiovascular,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+142,Wegovy (pill),weight-loss,unsure,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+143,Wegovy (pill),weight-loss,30-34,type2,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+144,Wegovy (pill),both,30-34,prediabetes,oral,cholesterol+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+145,Wegovy (pill),weight-loss,unsure,none,oral,cardiovascular+bp,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+146,Wegovy (pill),weight-loss,30-34,none,oral,cardiovascular,ASCVD,Wegovy (pill),Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Wegovy,False,exact
+147,Wegovy (pill),both,unsure,prediabetes,oral,bp+sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+148,Wegovy (pill),both,unsure,prediabetes,either,cardiovascular+bp+cholesterol+fatty-liver,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+149,Wegovy (pill),weight-loss,unsure,prediabetes,either,cardiovascular+bp+ckd,ASCVD,Wegovy|Wegovy (pill),Wegovy|Wegovy (pill),Wegovy,Wegovy|Wegovy (pill)|Zepbound,False,exact
+150,Wegovy (pill),both,35plus,prediabetes,oral,sleep-apnea+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+151,Foundayo,both,30-34,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+152,Foundayo,weight-loss,unsure,type2,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+153,Foundayo,weight-loss,35plus,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+154,Foundayo,both,35plus,prediabetes,oral,fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+155,Foundayo,weight-loss,unsure,type2,oral,cholesterol,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+156,Foundayo,both,35plus,prediabetes,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+157,Foundayo,weight-loss,35plus,none,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+158,Foundayo,weight-loss,35plus,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+159,Foundayo,weight-loss,35plus,type2,oral,mash,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+160,Foundayo,weight-loss,30-34,none,oral,sleep-apnea+fatty-liver+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+161,Foundayo,weight-loss,35plus,type2,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+162,Foundayo,both,30-34,none,oral,cholesterol+ckd+mash,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Wegovy,False,exact
+163,Foundayo,weight-loss,30-34,type2,oral,cholesterol+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+164,Foundayo,weight-loss,unsure,type2,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+165,Foundayo,both,35plus,prediabetes,oral,ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+166,Foundayo,both,unsure,none,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+167,Foundayo,weight-loss,30-34,type2,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+168,Foundayo,both,unsure,prediabetes,oral,ckd+mash,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+169,Foundayo,both,unsure,prediabetes,oral,cholesterol+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+170,Foundayo,both,30-34,none,oral,cholesterol+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+171,Foundayo,weight-loss,unsure,type2,oral,fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+172,Foundayo,weight-loss,unsure,prediabetes,oral,sleep-apnea+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+173,Foundayo,both,35plus,none,oral,cholesterol,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+174,Foundayo,weight-loss,35plus,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+175,Foundayo,both,30-34,prediabetes,oral,sleep-apnea+fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+176,Foundayo,both,unsure,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+177,Foundayo,weight-loss,35plus,type2,oral,cholesterol,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+178,Foundayo,both,unsure,prediabetes,oral,ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+179,Foundayo,weight-loss,35plus,type2,oral,cholesterol+fatty-liver+mash,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+180,Foundayo,weight-loss,unsure,type2,oral,cholesterol+mash,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+181,Foundayo,weight-loss,unsure,none,oral,cholesterol+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+182,Foundayo,weight-loss,30-34,prediabetes,oral,fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+183,Foundayo,both,unsure,none,oral,sleep-apnea+mash,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+184,Foundayo,both,30-34,prediabetes,oral,ckd+mash,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Wegovy,False,exact
+185,Foundayo,weight-loss,unsure,type2,oral,bp+cholesterol+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+186,Foundayo,weight-loss,unsure,type2,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+187,Foundayo,weight-loss,27-29,none,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+188,Foundayo,weight-loss,unsure,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+189,Foundayo,weight-loss,unsure,type2,oral,fatty-liver,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+190,Foundayo,both,35plus,prediabetes,oral,fatty-liver+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+191,Foundayo,weight-loss,35plus,type2,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+192,Foundayo,both,unsure,none,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+193,Foundayo,both,30-34,prediabetes,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+194,Foundayo,both,30-34,none,oral,cholesterol+ckd+mash,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Wegovy,False,exact
+195,Foundayo,weight-loss,27-29,type2,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+196,Foundayo,weight-loss,30-34,type2,oral,none,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+197,Foundayo,weight-loss,30-34,type2,oral,cholesterol,weight,Foundayo|Wegovy (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Ozempic (pill),False,exact
+198,Foundayo,both,35plus,prediabetes,oral,fatty-liver+ckd,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+199,Foundayo,weight-loss,30-34,none,oral,sleep-apnea,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo|Zepbound,False,exact
+200,Foundayo,weight-loss,27-29,prediabetes,oral,bp,weight,Foundayo|Wegovy (pill),Foundayo|Wegovy (pill),Wegovy (pill),Wegovy (pill)|Foundayo,False,exact
+201,Ozempic,both,under25,type2,either,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+202,Ozempic,diabetes,35plus,type2,either,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+203,Ozempic,weight-loss,unsure,type2,either,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+204,Ozempic,weight-loss,30-34,type2,injection,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Wegovy|Zepbound,False,exact
+205,Ozempic,weight-loss,27-29,type2,either,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Wegovy|Zepbound,False,exact
+206,Ozempic,weight-loss,under25,type2,either,cholesterol+fatty-liver+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+207,Ozempic,both,25-26,type2,injection,fatty-liver+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+208,Ozempic,both,unsure,type2,injection,cardiovascular+ckd+mash,ASCVD,Ozempic|Wegovy,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+209,Ozempic,diabetes,30-34,type2,either,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+210,Ozempic,both,27-29,type2,injection,cardiovascular+ckd+mash,ASCVD,Ozempic|Wegovy,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Wegovy|Mounjaro,False,exact
+211,Ozempic,both,under25,type2,either,cardiovascular+bp+fatty-liver+mash,ASCVD,Ozempic|Ozempic (pill)|Wegovy,Mounjaro|Ozempic|Ozempic (pill)|Wegovy,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+212,Ozempic,diabetes,unsure,type2,injection,cardiovascular+sleep-apnea,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+213,Ozempic,both,25-26,type2,either,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+214,Ozempic,both,unsure,type2,injection,cardiovascular+sleep-apnea,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+215,Ozempic,both,unsure,type2,injection,bp+cholesterol+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+216,Ozempic,weight-loss,under25,type2,injection,cardiovascular+fatty-liver,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+217,Ozempic,diabetes,35plus,type2,injection,cardiovascular+mash,ASCVD,Ozempic|Wegovy,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+218,Ozempic,diabetes,30-34,type2,either,cardiovascular+cholesterol,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+219,Ozempic,diabetes,27-29,type2,injection,cardiovascular,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+220,Ozempic,both,35plus,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+221,Ozempic,weight-loss,30-34,type2,injection,bp+cholesterol+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Wegovy|Zepbound,False,exact
+222,Ozempic,diabetes,30-34,type2,either,fatty-liver+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+223,Ozempic,both,under25,type2,injection,cardiovascular+ckd,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+224,Ozempic,both,under25,type2,either,cardiovascular+bp,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+225,Ozempic,weight-loss,25-26,type2,injection,ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+226,Ozempic,diabetes,25-26,type2,injection,cardiovascular+cholesterol+ckd,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+227,Ozempic,weight-loss,35plus,type2,either,bp+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Wegovy|Zepbound,False,exact
+228,Ozempic,diabetes,35plus,type2,injection,cardiovascular+cholesterol,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+229,Ozempic,diabetes,30-34,type2,injection,bp+cholesterol+fatty-liver+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+230,Ozempic,diabetes,35plus,type2,either,cardiovascular+bp+sleep-apnea+ckd,ASCVD,Ozempic,Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+231,Ozempic,weight-loss,25-26,type2,injection,cardiovascular+fatty-liver+ckd,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+232,Ozempic,diabetes,unsure,type2,either,cardiovascular+sleep-apnea,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+233,Ozempic,diabetes,under25,type2,injection,bp+ckd+mash,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+234,Ozempic,weight-loss,under25,type2,injection,bp+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+235,Ozempic,diabetes,unsure,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+236,Ozempic,diabetes,unsure,type2,either,cardiovascular+sleep-apnea+mash,ASCVD,Ozempic|Ozempic (pill)|Wegovy,Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+237,Ozempic,diabetes,unsure,type2,either,cardiovascular+cholesterol+sleep-apnea,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+238,Ozempic,both,unsure,type2,injection,cardiovascular+cholesterol+ckd,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+239,Ozempic,both,unsure,type2,injection,ckd+mash,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy|Zepbound,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+240,Ozempic,both,under25,type2,injection,cholesterol+ckd,CKD+T2D,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro,False,exact
+241,Ozempic,weight-loss,under25,type2,injection,ckd+mash,CKD+T2D,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+242,Ozempic,diabetes,30-34,type2,injection,cardiovascular+cholesterol,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+243,Ozempic,both,under25,type2,injection,cardiovascular+cholesterol+fatty-liver,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+244,Ozempic,diabetes,unsure,type2,injection,cardiovascular+cholesterol,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+245,Ozempic,diabetes,25-26,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+246,Ozempic,both,unsure,type2,either,cardiovascular+fatty-liver+mash,ASCVD,Ozempic|Ozempic (pill)|Wegovy,Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+247,Ozempic,both,under25,type2,injection,cardiovascular,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+248,Ozempic,diabetes,25-26,type2,injection,cardiovascular,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+249,Ozempic,both,25-26,type2,injection,cardiovascular+bp+fatty-liver,ASCVD,Ozempic,Mounjaro|Ozempic,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+250,Ozempic,diabetes,35plus,type2,injection,cardiovascular+sleep-apnea,ASCVD,Ozempic,Mounjaro|Ozempic|Wegovy,Ozempic,Ozempic|Mounjaro|Wegovy,False,exact
+251,Mounjaro,diabetes,30-34,type2,either,cholesterol,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+252,Mounjaro,both,under25,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+253,Mounjaro,both,under25,type2,either,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+254,Mounjaro,both,35plus,type2,injection,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+255,Mounjaro,both,under25,type2,injection,cholesterol+fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+256,Mounjaro,both,27-29,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+257,Mounjaro,diabetes,under25,type2,injection,bp,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+258,Mounjaro,both,unsure,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+259,Mounjaro,both,35plus,type2,either,bp+fatty-liver,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+260,Mounjaro,both,under25,type2,injection,cholesterol,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+261,Mounjaro,diabetes,35plus,type2,either,none,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+262,Mounjaro,diabetes,27-29,type2,either,none,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+263,Mounjaro,both,35plus,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+264,Mounjaro,both,25-26,type2,injection,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+265,Mounjaro,diabetes,30-34,type2,either,none,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+266,Mounjaro,both,30-34,type2,either,cholesterol,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+267,Mounjaro,both,35plus,type2,injection,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+268,Mounjaro,both,30-34,type2,injection,bp,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+269,Mounjaro,diabetes,30-34,type2,injection,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+270,Mounjaro,both,25-26,type2,either,sleep-apnea,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+271,Mounjaro,both,30-34,type2,either,none,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+272,Mounjaro,diabetes,under25,type2,either,cholesterol,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+273,Mounjaro,both,25-26,type2,injection,bp+cholesterol+sleep-apnea,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+274,Mounjaro,both,unsure,type2,injection,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+275,Mounjaro,both,35plus,type2,either,cholesterol,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+276,Mounjaro,diabetes,under25,type2,injection,bp,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+277,Mounjaro,diabetes,unsure,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+278,Mounjaro,both,unsure,type2,either,none,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+279,Mounjaro,both,27-29,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+280,Mounjaro,both,35plus,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+281,Mounjaro,diabetes,under25,type2,injection,sleep-apnea+fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+282,Mounjaro,both,35plus,type2,either,bp,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+283,Mounjaro,diabetes,30-34,type2,either,none,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+284,Mounjaro,both,35plus,type2,either,none,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+285,Mounjaro,diabetes,30-34,type2,either,cholesterol,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+286,Mounjaro,both,30-34,type2,injection,cholesterol+fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+287,Mounjaro,both,30-34,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+288,Mounjaro,both,30-34,type2,injection,bp,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+289,Mounjaro,diabetes,25-26,type2,either,none,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+290,Mounjaro,both,27-29,type2,either,none,T2D,Mounjaro,Foundayo|Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill)|Zepbound,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+291,Mounjaro,both,30-34,type2,injection,cholesterol,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+292,Mounjaro,both,27-29,type2,injection,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+293,Mounjaro,diabetes,unsure,type2,either,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+294,Mounjaro,diabetes,27-29,type2,either,sleep-apnea+fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+295,Mounjaro,both,under25,type2,injection,none,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+296,Mounjaro,both,unsure,type2,injection,bp+cholesterol+fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+297,Mounjaro,both,27-29,type2,injection,cholesterol+fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+298,Mounjaro,diabetes,27-29,type2,injection,sleep-apnea,T2D,Mounjaro,Mounjaro|Ozempic,Mounjaro,Mounjaro|Ozempic,False,exact
+299,Mounjaro,diabetes,35plus,type2,either,fatty-liver,T2D,Mounjaro,Mounjaro|Ozempic|Ozempic (pill),Mounjaro,Mounjaro|Ozempic|Ozempic (pill),False,exact
+300,Mounjaro,both,30-34,type2,injection,cholesterol,T2D,Mounjaro,Mounjaro|Ozempic|Wegovy|Zepbound,Mounjaro,Mounjaro|Ozempic|Wegovy,False,exact
+301,Ozempic (pill),diabetes,30-34,type2,oral,mash,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+302,Ozempic (pill),both,27-29,type2,either,cardiovascular+sleep-apnea,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+303,Ozempic (pill),diabetes,30-34,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+304,Ozempic (pill),diabetes,35plus,type2,oral,cholesterol,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+305,Ozempic (pill),diabetes,25-26,type2,oral,cardiovascular,ASCVD,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill)|Ozempic|Mounjaro,False,exact
+306,Ozempic (pill),both,30-34,type2,oral,cholesterol,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+307,Ozempic (pill),diabetes,30-34,type2,oral,fatty-liver,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+308,Ozempic (pill),diabetes,35plus,type2,oral,bp,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+309,Ozempic (pill),diabetes,30-34,type2,either,cardiovascular+sleep-apnea,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+310,Ozempic (pill),diabetes,25-26,type2,oral,sleep-apnea,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+311,Ozempic (pill),both,unsure,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+312,Ozempic (pill),diabetes,27-29,type2,oral,cardiovascular+ckd,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Ozempic,False,exact
+313,Ozempic (pill),both,unsure,type2,oral,cardiovascular,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+314,Ozempic (pill),both,30-34,type2,oral,cholesterol,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+315,Ozempic (pill),diabetes,35plus,type2,oral,bp,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+316,Ozempic (pill),both,under25,type2,either,cardiovascular+fatty-liver,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+317,Ozempic (pill),diabetes,25-26,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+318,Ozempic (pill),both,35plus,type2,oral,fatty-liver,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+319,Ozempic (pill),diabetes,unsure,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+320,Ozempic (pill),both,unsure,type2,oral,cardiovascular+bp+cholesterol,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+321,Ozempic (pill),diabetes,27-29,type2,oral,cardiovascular+bp+sleep-apnea+ckd,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Ozempic,False,exact
+322,Ozempic (pill),both,unsure,type2,oral,cholesterol+fatty-liver+ckd,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+323,Ozempic (pill),diabetes,30-34,type2,oral,fatty-liver,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+324,Ozempic (pill),both,under25,type2,either,cardiovascular,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+325,Ozempic (pill),both,unsure,type2,oral,none,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+326,Ozempic (pill),both,35plus,type2,oral,fatty-liver+ckd,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+327,Ozempic (pill),diabetes,under25,type2,oral,none,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+328,Ozempic (pill),both,30-34,type2,oral,bp+cholesterol,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+329,Ozempic (pill),both,under25,type2,oral,cholesterol,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+330,Ozempic (pill),diabetes,30-34,type2,either,cardiovascular+bp+sleep-apnea+fatty-liver+mash,ASCVD,Ozempic|Ozempic (pill)|Wegovy,Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+331,Ozempic (pill),both,35plus,type2,oral,cardiovascular+cholesterol+fatty-liver+mash,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+332,Ozempic (pill),diabetes,30-34,type2,oral,fatty-liver,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+333,Ozempic (pill),both,under25,type2,either,cardiovascular+cholesterol+sleep-apnea+mash,ASCVD,Ozempic|Ozempic (pill)|Wegovy,Mounjaro|Ozempic|Ozempic (pill)|Wegovy,Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+334,Ozempic (pill),both,under25,type2,either,cardiovascular+cholesterol,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+335,Ozempic (pill),both,unsure,type2,oral,cardiovascular+cholesterol,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+336,Ozempic (pill),both,under25,type2,oral,bp+fatty-liver+ckd,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill)|Ozempic,False,exact
+337,Ozempic (pill),diabetes,35plus,type2,oral,cardiovascular+bp,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Ozempic,False,exact
+338,Ozempic (pill),both,35plus,type2,oral,cardiovascular+cholesterol+ckd,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+339,Ozempic (pill),diabetes,30-34,type2,oral,sleep-apnea,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+340,Ozempic (pill),diabetes,30-34,type2,oral,cardiovascular+bp+ckd,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Ozempic,False,exact
+341,Ozempic (pill),diabetes,unsure,type2,oral,fatty-liver,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+342,Ozempic (pill),both,unsure,type2,either,cardiovascular+bp+sleep-apnea,ASCVD,Ozempic|Ozempic (pill),Mounjaro|Ozempic|Ozempic (pill)|Wegovy|Wegovy (pill),Ozempic,Ozempic|Mounjaro|Ozempic (pill),False,exact
+343,Ozempic (pill),diabetes,unsure,type2,oral,none,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+344,Ozempic (pill),both,30-34,type2,oral,fatty-liver,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+345,Ozempic (pill),both,35plus,type2,oral,bp+fatty-liver,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+346,Ozempic (pill),both,27-29,type2,oral,bp+cholesterol+fatty-liver,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+347,Ozempic (pill),both,25-26,type2,oral,cholesterol+mash,T2D,Ozempic (pill),Ozempic (pill),Ozempic (pill),Ozempic (pill),False,exact
+348,Ozempic (pill),diabetes,27-29,type2,oral,cardiovascular+cholesterol,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Ozempic,False,exact
+349,Ozempic (pill),both,35plus,type2,oral,bp+fatty-liver,T2D,Ozempic (pill),Foundayo|Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Foundayo,False,exact
+350,Ozempic (pill),diabetes,unsure,type2,oral,cardiovascular+fatty-liver,ASCVD,Ozempic (pill),Ozempic (pill)|Wegovy (pill),Ozempic (pill),Ozempic (pill)|Wegovy (pill)|Ozempic,False,exact
