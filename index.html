@@ -1455,9 +1455,9 @@
         Array.prototype.forEach.call(group.querySelectorAll(".option-card"), function (c) {
           c.setAttribute("aria-checked", c === card ? "true" : "false");
         });
-        // A goal of both weight loss and diabetes implies a type 2 diagnosis:
-        // preselect it on the diabetes screen (still editable there).
-        if (field === "goal" && value === "both") {
+        // A goal that includes diabetes implies a type 2 diagnosis: preselect
+        // it on the diabetes screen (still editable there).
+        if (field === "goal" && (value === "diabetes" || value === "both")) {
           answers.diabetesStatus = "type2";
           syncAllSelections();
         }
